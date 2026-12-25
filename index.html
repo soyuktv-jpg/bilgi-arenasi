@@ -1,0 +1,533 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#031322"><meta name="apple-mobile-web-app-capable" content="yes"><meta property="og:title" content="Bilgi Arenası"><title>Bilgi Arenası</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;font:16px system-ui,sans-serif;background:#090923;min-height:100svh;text-align:center}
+body:before{content:'';position:fixed;inset:0;background:repeating-conic-gradient(from -6deg at 50% 38%,#a288ff08 0deg 12deg,transparent 12deg 24deg),radial-gradient(ellipse at 50% 36%,#673be0 0%,#35208d 28%,#171447 56%,#090920 86%);z-index:-2}
+body:after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse,transparent 33%,#09092099 90%);z-index:-1}
+button,input,select{font:inherit;color:inherit;border-radius:16px;border:1px solid #8980ff66;background:#252156;padding:14px;min-width:0}button{cursor:pointer;font-weight:750;transition:.16s;box-shadow:inset 0 1px #ffffff20,0 4px #09082177}button:hover:enabled{filter:brightness(1.15);transform:translateY(-2px)}button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.4}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 5%;position:absolute;width:100%;top:0;z-index:1}header button,.mini{background:#171440bb;border-radius:50%;width:46px;height:46px;padding:10px;display:grid;place-items:center}svg{vertical-align:middle}header b{letter-spacing:1.3px;font-size:14px;display:flex;gap:10px;align-items:center}main{width:min(94%,720px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 40px}
+.home{width:min(92%,442px);margin:auto}.cup{width:100%;height:clamp(155px,28svh,274px);overflow:visible}h1{font-size:clamp(49px,8svh,79px);font-weight:1000;line-height:.94;letter-spacing:-.045em;margin:-4px 0 20px;transform:skew(-5deg);text-shadow:0 4px #9967ee,0 8px #281066,0 12px 22px #140547}h1 span{color:#ffda55;display:block;font-size:1.1em;text-shadow:0 4px #e48216,0 8px #521e64,0 12px 22px #160748}
+small,p{color:#d0cbf2;line-height:1.55}small{font-size:14px}em{color:#ffda61;font-style:normal;font-weight:800}.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;margin-top:14px;padding:17px;background:linear-gradient(#8351fc,#5930d6);border-color:#a789ff;box-shadow:inset 0 2px #ffffff39,0 5px #37158b,0 9px 20px #0c022e55}.gold{background:linear-gradient(#ffe880,#ffb526);color:#361942;border-color:#fff39d;box-shadow:inset 0 2px #fff8,0 5px #c36b0a,0 9px 20px #0c022e66}.plain{background:none;border:0;box-shadow:none;color:#d6d1fa;font-size:15px;margin-top:12px}.panel{background:linear-gradient(145deg,#272157f5,#141139f5);padding:clamp(16px,4vw,32px);border:1px solid #7973c380;border-radius:26px;box-shadow:0 18px 50px #06022255}.stack{display:grid;gap:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{margin:6px 0 18px;font-size:clamp(22px,4vw,30px)}h3{margin:12px 0}label{text-align:left;display:grid;gap:6px;color:#dedbff;font-weight:600}input,select{background:#131237;width:100%}.opt{text-align:left;display:flex;align-items:center;gap:12px;min-height:74px;font-size:17px}.opt b{border-radius:10px;background:#100f34;padding:8px 12px;color:#ffda61}.opt.sel{border-color:gold;background:#674097}.opt.ok,.opt.bad{opacity:1;background:#107458}.opt.bad{background:#972d56}.opt:disabled{cursor:default}.lifes{display:flex;justify-content:center;gap:8px;margin:18px 0}.lifes button{font-size:14px;padding:12px 10px}.bar{background:#100f35;height:7px;border-radius:9px;margin:16px 0 24px;overflow:hidden}.bar div{height:100%;background:#ffce48}.q{min-height:88px;display:grid;align-items:center}.rank{padding:11px;border-bottom:1px solid #ffffff20}.tag{background:#100c3499;border:1px solid #ffffff24;padding:7px 12px;border-radius:40px;font-size:14px}.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.stars i{position:absolute;color:#ad9cff;opacity:.6}dialog{color:white;width:min(92%,465px);max-height:85svh}dialog::backdrop{background:#06051eca;backdrop-filter:blur(5px)}.left{text-align:left}.left p{font-size:15px}.home small{display:block;margin:0 0 24px}.home .btn{font-size:20px}.code{font-size:32px;letter-spacing:6px}#msg{color:#ffda61}button:focus-visible{outline:3px solid white}
+@media(max-width:590px){header{padding:14px 4%}main{padding:78px 0 24px}.grid.answers{grid-template-columns:1fr;gap:9px}.opt{min-height:54px;padding:8px 12px}.home{width:95%}.cup{height:clamp(145px,25svh,232px)}.q{min-height:72px}.lifes{margin:12px 0}.panel{border-radius:20px}.bar{margin:11px 0 16px}.tag{font-size:12px}h1{font-size:min(15vw,8svh)}.home small{font-size:13px}.row{gap:6px}}
+.switcher{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#100d33;padding:5px;border-radius:18px;margin:16px 0}.switcher button{background:none;border:none;font-weight:700;padding:12px 4px}.switcher .active{background:#563db2;box-shadow:inset 0 0 0 1px #ae92ff}.roomBox{margin:16px auto;padding:14px;border-radius:18px;background:#151039;border:1px solid #8774de;color:#d7d0ff}.roomBox strong{display:block;letter-spacing:.15em;font-size:clamp(30px,9vw,44px);color:gold;font-variant-numeric:tabular-nums}#notice:not(:empty){color:#ffc38c;margin:12px auto}
+.homeLinks{margin:14px auto 0;gap:6px;justify-content:center}.homeLinks button{font-size:14px;padding:11px 9px;flex:auto}.roomEntry{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0;text-align:left}.roomEntry span{overflow-wrap:anywhere;min-width:0}.roomEntry em{white-space:nowrap}#rooms{max-height:310px;overflow:auto}#accountError{color:#ffc38c}dialog{overflow:auto;max-height:88svh}
+.choiceText{min-width:0;overflow-wrap:anywhere}.picked{display:block;overflow-wrap:anywhere;font-size:14px;font-weight:650;margin-top:5px;line-height:1.4}.picked.hit{color:#93ffe0}.picked.miss{color:#ffc7d3}.response{text-align:left;border-top:1px solid #ffffff28;padding:13px 0}.response summary{font-weight:700;cursor:pointer;line-height:1.4}.choice{background:#ffffff0a;border-radius:12px;padding:12px;margin-top:7px}.choice em{display:block;color:#93ffe0;font-size:13px;margin-top:4px}
+.topicEdit{display:block;width:100%;margin:12px 0;text-align:left;font-weight:700}.topicEdit span{display:block;color:#ffda61;font-size:14px;margin-top:5px;line-height:1.5}#topicGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.topicOption{padding:12px 4px;font-size:15px}.topicOption:first-child{grid-column:1/-1}.topicOption[aria-pressed=true]{border-color:#ffda61;background:#593d95;color:#fff1ad;font-weight:750}
+html,body{background:#031322}body:before{background:radial-gradient(ellipse at 50% 0,#104361,transparent 78%),#031322;z-index:0;pointer-events:none}body:after,.stars{display:none}
+main{position:relative;min-height:100dvh;padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+header{z-index:3;padding:calc(14px + env(safe-area-inset-top)) max(4%,env(safe-area-inset-right)) 12px max(4%,env(safe-area-inset-left));background:linear-gradient(#021121db,transparent);pointer-events:none}
+header button,header #brand{pointer-events:auto}header button{background:#031929d9;border:1px solid #91e9ff4d}header b{font-size:13px;letter-spacing:1.1px;text-shadow:0 1px 5px black}header button[aria-pressed=true]{color:#ffda61}
+button,input,select,.tag,.opt b{background:#0b2b43;border-color:#77ddff44}input,select,.bar{background:#041a2e}.panel{background:linear-gradient(155deg,#10324b,#061829 76%);border-color:#62d9ff50}small,p,label,.plain{color:#bdd6e6}
+.btn{background:linear-gradient(#0d92b6,#02648d);border-color:#61d7f9;box-shadow:inset 0 2px #ffffff24,0 4px #003856,0 8px 24px #0004}
+.btn.gold{background:linear-gradient(#ffeb92,#ffbd2f);border-color:#fff6aa;box-shadow:inset 0 2px #fff9,0 4px #bd6e0c,0 10px 28px #ffbe251c;color:#231802}
+.switcher,.roomBox{background:#041b30;border-color:#168da8;color:#bce8ff}.switcher .active,.opt.sel,.topicOption[aria-pressed=true]{background:#065675;box-shadow:inset 0 0 0 1px #40ddff}
+main:has(.home){width:100%;max-width:none;padding-top:0;justify-content:flex-start;overflow:hidden}
+.home{width:min(91%,440px);margin:0 auto}
+.cover{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:clamp(230px,42svh,520px);margin-bottom:-28px;pointer-events:none;mask-image:linear-gradient(black 76%,transparent)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center 49%;max-width:calc(90svh + 120px);mask-image:linear-gradient(90deg,transparent,#000 16% 84%,transparent)}
+h1{position:relative;font-size:clamp(33px,min(9.5vw,6svh),53px);font-weight:1000;letter-spacing:-.055em;line-height:1.14;margin:0 0 9px;text-shadow:0 3px #437a97,0 6px 20px #000;white-space:nowrap}
+h1 span{display:inline;font-size:1em;text-shadow:0 3px #a85a09,0 6px 20px #000}
+.home small{margin-bottom:18px;font-size:clamp(12px,3vw,14px)}.home .btn{padding:15px}.homeLinks button{background:#0a263d}.home .plain{margin-top:6px}
+:fullscreen{overflow-y:auto}html.focusMode main{width:98%;max-width:1000px;padding:calc(58px + env(safe-area-inset-top)) 0 12px}html.focusMode main:has(.home){padding-top:0;width:100%;max-width:none}.focusMode .panel:not(dialog){border:0;background:transparent;padding:10px;box-shadow:none}.focusMode header{padding-top:calc(6px + env(safe-area-inset-top))}.fullNote{position:fixed;bottom:10%;left:50%;transform:translateX(-50%);width:min(90%,420px);padding:14px;background:#02131e;border:1px solid #56ccea;border-radius:14px;z-index:4;pointer-events:none}
+@media(max-width:590px){.cover img{mask-image:none}header button{width:40px;height:40px;padding:7px}#tools{gap:6px}header b{font-size:11px;gap:4px}.cover{height:clamp(210px,41svh,395px)}.home .btn{font-size:18px}}
+@media(max-height:710px){.cover{height:36svh;min-height:175px}.home .btn{padding:11px;margin-top:11px}.home small{margin-bottom:10px}.homeLinks button{padding:9px 5px}}
+@media(orientation:landscape) and (max-height:520px){main:has(.home){justify-content:center;padding-top:56px}.home{margin-left:51%;width:46%}.cover{position:absolute;inset:0 auto 0 0;transform:none;width:51%;height:100%;mask-image:linear-gradient(90deg,black 70%,transparent)}.home h1{font-size:4.5vw}.home .btn{font-size:16px;padding:9px}.homeLinks button{font-size:12px}.home small{font-size:12px}.home .plain{padding:6px}}
+@media(max-width:590px){.cover{padding-top:calc(28px + env(safe-area-inset-top))}}@media(max-width:365px){header b{font-size:10px;letter-spacing:0}.homeLinks button{font-size:12px}}@media(orientation:landscape) and (max-height:520px){.cover img{max-width:none}}
+.topicFooter{position:sticky;bottom:-1px;padding:8px 0;background:linear-gradient(transparent,#082035 12%)}.topicFooter p{margin:6px 0;font-size:14px}.topicFooter .btn{margin-top:4px;padding:12px}dialog:has(.topicFooter){padding:16px}dialog:has(.topicFooter) .topicOption{padding:10px 3px;font-size:14px}.online{display:block;color:#69edff;text-decoration:none;margin:16px auto 0;padding:14px 12px;background:#0a263d;border:1px solid #73e7ff45;border-radius:18px;width:100%;font-weight:700}.panel .cover{width:100%;height:125px;margin:0;padding:0;border-radius:14px;overflow:hidden}.panel .cover img{object-fit:contain}.homeLinks{margin:0}.home .plain{margin:0}body{overflow-x:hidden}</style>
+<div class=stars aria-hidden=true></div><header><b id=brand></b><div class=row id=tools></div></header><main></main><dialog class=panel></dialog>
+<script>
+const $=s=>document.querySelector(s),M=$('main'),D=$('dialog'),paths={
+play:'M7 4L20 12 7 20Z',group:'M16 21v-2a5 5 0 00-5-5H7a5 5 0 00-5 5v2M13 7a4 4 0 11-8 0 4 4 0 018 0M17 4a4 4 0 010 7M18 14q5 1 4 7',sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6l-6 6',help:'M22 12a10 10 0 11-20 0 10 10 0 0120 0M9 9a3 3 0 116 0q0 2-3 3v1M12 17v.1',back:'M20 12H4l7-7M4 12l7 7',chart:'M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7Z',bolt:'M14 2L3 14h8l-1 8 11-13h-8Z'}
+const icon=k=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="'+(['play','bolt'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const art='<div class="cover"><img src="stage.webp" fetchpriority="high" alt="Turkuaz ışıklı yarışma sahnesinde altın soru işareti"></div>'
+const bank=[]
+function add(c,d,raw){raw.trim().split('\n').forEach(line=>{let [q,...a]=line.split('|');bank.push({q,a,c,d})})}
+function pairs(c,d,stem,raw){let rows=raw.split('|').map(x=>x.split(':'));rows.forEach(([x,y],i)=>add(c,d,[stem.replace('@',x),y,...[...new Set(rows.slice(i+1).concat(rows.slice(0,i)).map(r=>r[1]))].filter(v=>v!==y).slice(0,3)].join('|')))}
+pairs('Coğrafya',0,'@ ülkesinin başkenti hangisidir?','Fransa:Paris|İtalya:Roma|Almanya:Berlin|İspanya:Madrid|Yunanistan:Atina|İngiltere:Londra|Japonya:Tokyo|Rusya:Moskova')
+pairs('Coğrafya',1,'Hangi şehir @ ülkesinin başkentidir?','Kanada:Ottawa|Avustralya:Canberra|Brezilya:Brasília|Arjantin:Buenos Aires|Portekiz:Lizbon|Norveç:Oslo|İsveç:Stockholm|Finlandiya:Helsinki')
+pairs('Coğrafya',2,'@ ülkesinin başkenti neresidir?','Moğolistan:Ulan Batur|Kırgızistan:Bişkek|Tacikistan:Duşanbe|Özbekistan:Taşkent|Nepal:Katmandu|Bhutan:Thimphu|Laos:Viyentiyan|Kamboçya:Phnom Penh')
+;['Ayasofya:İstanbul|Anıtkabir:Ankara|Saat Kulesi (Konak):İzmir|Mevlânâ Müzesi:Konya|Uludağ Kayak Merkezi:Bursa|Pamukkale travertenleri:Denizli','Göbeklitepe:Şanlıurfa|Aspendos Antik Tiyatrosu:Antalya|Sümela Manastırı:Trabzon|Efes Antik Kenti:İzmir|Troya Antik Kenti:Çanakkale|Ani Harabeleri:Kars','Hattuşa Antik Kenti:Çorum|Gordion Antik Kenti:Ankara|Sardes Antik Kenti:Manisa|Aizanoi Antik Kenti:Kütahya|Sagalassos Antik Kenti:Burdur|Zeugma Mozaik Müzesi:Gaziantep'].forEach((s,d)=>pairs('Türkiye',d,'@ hangi ilimizdedir?',s))
+;['Küçük Prens:Antoine de Saint-Exupéry|Harry Potter ve Felsefe Taşı:J. K. Rowling|Pinokyo:Carlo Collodi|İki Şehrin Hikâyesi:Charles Dickens|Denizler Altında Yirmi Bin Fersah:Jules Verne|Don Kişot:Miguel de Cervantes','İnce Memed:Yaşar Kemal|Kürk Mantolu Madonna:Sabahattin Ali|Çalıkuşu:Reşat Nuri Güntekin|Aşk-ı Memnu:Halit Ziya Uşaklıgil|Yaban:Yakup Kadri Karaosmanoğlu|Tutunamayanlar:Oğuz Atay|Saatleri Ayarlama Enstitüsü:Ahmet Hamdi Tanpınar|Dokuzuncu Hariciye Koğuşu:Peyami Safa','Körlük:José Saramago|Dava:Franz Kafka|Gülün Adı:Umberto Eco|Yüzyıllık Yalnızlık:Gabriel García Márquez|Yabancı:Albert Camus|Bozkırkurdu:Hermann Hesse|Kör Baykuş:Sadık Hidayet|Ses ve Öfke:William Faulkner'].forEach((s,d)=>pairs('Edebiyat',d,'“@” adlı eserin yazarı kimdir?',s))
+;['O:Oksijen|H:Hidrojen|C:Karbon|N:Azot|He:Helyum|Ca:Kalsiyum','Fe:Demir|Au:Altın|Ag:Gümüş|Cu:Bakır|Na:Sodyum|K:Potasyum|Mg:Magnezyum|Zn:Çinko','W:Volfram|Sb:Antimon|Sn:Kalay|Hg:Cıva|Pb:Kurşun|Pt:Platin|Si:Silisyum|As:Arsenik'].forEach((s,d)=>pairs('Bilim',d,'Periyodik tabloda “@” hangi elementin simgesidir?',s))
+pairs('Spor',0,'“@” terimi hangi spor dalında kullanılır?','Penaltı noktası (11 metre):Futbol|Smaç servisi:Voleybol|Üçlük atış:Basketbol|Şah mat:Satranç|Roland Garros:Tenis|Kelebek stil:Yüzme')
+pairs('Spor',1,'@ FIFA Dünya Kupası’nı hangi ülke kazandı?','2022:Arjantin|2018:Fransa|2014:Almanya|2010:İspanya|2006:İtalya|2002:Brezilya')
+add('Spor',2,`Galatasaray, 2000 UEFA Kupası finalinde hangi takımı yendi?|Arsenal|Liverpool|Leeds United|Chelsea
+2000 UEFA Süper Kupası’nda Galatasaray’ın iki golünü de kim attı?|Mário Jardel|Hakan Şükür|Gheorghe Hagi|Arif Erdem
+1959’da başlayan Millî Lig’in ilk şampiyonu kimdi?|Fenerbahçe|Beşiktaş|Galatasaray|Gençlerbirliği
+2009-10 sezonunda Süper Lig şampiyonu hangi takımdı?|Bursaspor|Fenerbahçe|Trabzonspor|Beşiktaş
+2019-20 sezonunda ilk kez Süper Lig şampiyonluğu yaşayan kulüp hangisidir?|Başakşehir|Sivasspor|Alanyaspor|Kasımpaşa
+Türkiye, 2002 Dünya Kupası’nda üçüncülük maçını hangi ülkeye karşı oynadı?|Güney Kore|Japonya|Brezilya|Senegal
+Türkiye’yi 2002 Dünya Kupası’nda hangi teknik direktör yönetti?|Şenol Güneş|Fatih Terim|Mustafa Denizli|Ersun Yanal
+2008 Avrupa Şampiyonası’nda Türkiye çeyrek finalde hangi takımı penaltılarla eledi?|Hırvatistan|Çekya|Portekiz|Almanya`)
+pairs('Sanat',1,'“@” tablosunu kim yaptı?','Yıldızlı Gece:Vincent van Gogh|Guernica:Pablo Picasso|Çığlık:Edvard Munch|Belleğin Azmi:Salvador Dalí|İnci Küpeli Kız:Johannes Vermeer|Venüs’ün Doğuşu:Sandro Botticelli')
+pairs('Sanat',2,'“@” operasının bestecisi kimdir?','Carmen:Georges Bizet|Aida:Giuseppe Verdi|Sihirli Flüt:Wolfgang Amadeus Mozart|Tosca:Giacomo Puccini|Sevil Berberi:Gioachino Rossini|Fidelio:Ludwig van Beethoven')
+add('Sanat',0,`Mona Lisa’yı kim çizdi?|Leonardo da Vinci|Pablo Picasso|Claude Monet|Salvador Dalí
+Hangisi yaylı bir çalgıdır?|Keman|Flüt|Davul|Klarnet
+Hababam Sınıfı’nda İnek Şaban’ı kim canlandırdı?|Kemal Sunal|Şener Şen|Tarık Akan|Halit Akçatepe
+Sinema dünyasında Oscar olarak bilinen ödülün diğer adı nedir?|Akademi Ödülü|Altın Palmiye|Grammy|Emmy
+Hangisi bir halk dansıdır?|Zeybek|Ebru|Tezhip|Hat
+Piyanonun standart klavyesindeki tuşlar hangi iki renktir?|Siyah ve beyaz|Kırmızı ve beyaz|Siyah ve sarı|Mavi ve gri`)
+add('Tarih',0,`Cumhuriyet hangi tarihte ilan edildi?|29 Ekim 1923|23 Nisan 1920|19 Mayıs 1919|30 Ağustos 1922
+İstanbul’u fetheden Osmanlı padişahı kimdir?|II. Mehmet|I. Süleyman|I. Selim|II. Mahmut
+Atatürk 19 Mayıs 1919’da hangi şehre çıktı?|Samsun|İzmir|Ankara|Erzurum
+Piramitleriyle tanınan Gize hangi ülkededir?|Mısır|İran|Hindistan|Fas
+İstiklâl Marşı’nın sözlerini kim yazdı?|Mehmet Âkif Ersoy|Namık Kemal|Ziya Gökalp|Yunus Emre
+Roma’da gladyatör dövüşleriyle ünlü yapı hangisidir?|Kolezyum|Eyfel Kulesi|Big Ben|Tac Mahal`)
+add('Tarih',1,`Malazgirt Savaşı hangi yıl yapıldı?|1071|1299|1453|1176
+Magna Carta hangi ülkede kabul edildi?|İngiltere|İspanya|Fransa|İtalya
+Fransız Devrimi hangi yılda başladı?|1789|1776|1815|1848
+Lozan Barış Antlaşması hangi ülkede imzalandı?|İsviçre|Fransa|Belçika|İtalya
+Orhun Yazıtları günümüzde hangi ülke sınırları içindedir?|Moğolistan|Çin|Kazakistan|Rusya
+Berlin Duvarı hangi yıl açıldı?|1989|1985|1991|1993`)
+add('Tarih',2,`Osmanlı’nın ilk anayasası Kanun-ı Esasi hangi yıl ilan edildi?|1876|1839|1856|1908
+Otuz Yıl Savaşları’nı sona erdiren barış hangisidir?|Vestfalya|Utrecht|Versay|Augsburg
+Kadeş Antlaşması Mısır ile hangi devlet arasında yapıldı?|Hitit|Urartu|Asur|Lidya
+İlk Osmanlı matbaasını İbrahim Müteferrika ile birlikte kuran kişi kimdir?|Sait Efendi|Kâtip Çelebi|Evliya Çelebi|Şinasi
+Ankara Savaşı’nda Timur’un rakibi kimdi?|Yıldırım Bayezid|Çelebi Mehmet|II. Murat|I. Murat
+İpek Yolu’ndaki Semerkant hangi ülkededir?|Özbekistan|Kırgızistan|Türkmenistan|Tacikistan`)
+add('Doğa',0,`Güneş’e en yakın gezegen hangisidir?|Merkür|Venüs|Mars|Dünya
+Hangi hayvan bir memelidir?|Yunus|Hamsi|Alabalık|Köpek balığı
+Dünya’nın tek doğal uydusu hangisidir?|Ay|Titan|Europa|Phobos
+Bitkiler fotosentez sırasında havadan hangi gazı alır?|Karbondioksit|Oksijen|Helyum|Hidrojen
+Hangisi uçamayan bir kuştur?|Penguen|Martı|Kartal|Kırlangıç
+En büyük okyanus hangisidir?|Pasifik|Atlas|Hint|Arktik`)
+add('Doğa',1,`Güneş sistemindeki en büyük gezegen hangisidir?|Jüpiter|Satürn|Neptün|Uranüs
+İnsan vücudundaki en uzun kemik hangisidir?|Uyluk kemiği|Kaval kemiği|Pazu kemiği|Köprücük kemiği
+Dünya atmosferinde en çok hangi gaz bulunur?|Azot|Oksijen|Karbondioksit|Argon
+Deprem dalgalarını kaydeden alet hangisidir?|Sismograf|Barometre|Anemometre|Higrometre
+Hangisi yumurtlayan bir memelidir?|Ornitorenk|Koala|Yarasa|Kunduz
+Işık yılı neyin birimidir?|Uzaklık|Zaman|Hız|Parlaklık`)
+add('Doğa',2,`Güneş sisteminin en büyük doğal uydusu hangisidir?|Ganymede|Titan|Triton|Callisto
+Kan pıhtılaşmasında doğrudan rol alan vitamin hangisidir?|K|A|D|B12
+Hücrede protein sentezleyen yapı hangisidir?|Ribozom|Lizozom|Koful|Sentrozom
+Dünya’ya Güneş’ten sonra en yakın yıldız hangisidir?|Proxima Centauri|Sirius|Vega|Polaris
+Rüzgâr hızını ölçen alet hangisidir?|Anemometre|Higrometre|Altimetre|Manometre
+Atmosferde ozon tabakasının büyük bölümü hangi katmandadır?|Stratosfer|Troposfer|Mezosfer|Termosfer`)
+function topic(c,rows){
+ rows.trim().split('\n').forEach(row=>{
+  let [d,q,...items]=row.split('|')
+  pairs(c,+d,q,items.join('|'))
+ })
+}
+topic('Coğrafya',`
+0|@ hangi kıtadadır?|Kenya:Afrika|Peru:Güney Amerika|Tayland:Asya|İsveç:Avrupa|Küba:Kuzey Amerika|Fiji:Okyanusya
+1|@ şehrinden geçen nehir hangisidir?|Londra:Thames|Paris:Sen|Roma:Tiber|Budapeşte:Tuna|Prag:Vltava|Kahire:Nil|Bağdat:Dicle|Lizbon:Tejo
+1|@ hangi ülkenin sınırları içindedir?|Fuji Dağı:Japonya|Kilimanjaro:Tanzanya|Aconcagua:Arjantin|Etna:İtalya|Denali:ABD|Elbruz:Rusya
+0|@ hangi ülkeye bağlı bir adadır?|Sicilya:İtalya|Girit:Yunanistan|Korsika:Fransa|Bali:Endonezya|Tazmanya:Avustralya|Hokkaido:Japonya
+2|@ hangi iki su kütlesini birbirine bağlar?|Cebelitarık Boğazı:Akdeniz ve Atlas Okyanusu|Süveyş Kanalı:Akdeniz ve Kızıldeniz|İstanbul Boğazı:Karadeniz ve Marmara|Hürmüz Boğazı:Basra Körfezi ve Umman Körfezi|Panama Kanalı:Atlas ve Pasifik|Kerç Boğazı:Azak Denizi ve Karadeniz
+1|@ hangi coğrafi terimi tanımlar?|Akarsuyun denize döküldüğü yerde oluşturduğu birikinti ovası:Delta|Buzul vadisini deniz basmasıyla oluşan dar körfez:Fiyort|Üç yanı sularla çevrili kara:Yarımada|Çölde su bulunan yeşil alan:Vaha|Akarsularla yarılmış yüksek düzlük:Plato|Dağlar arasında uzanan doğal çukur alan:Vadi
+2|@ hangi ülkede yer alır?|Atacama Çölü’nün büyük kısmı:Şili|Victoria Gölü’nün kuzey kıyısındaki Entebbe:Uganda|Baykal Gölü:Rusya|Titicaca kıyısındaki Puno:Peru|Lut Çölü:İran|Büyük Set Resifi:Avustralya
+`)
+topic('Türkiye',`
+0|@ denince akla gelen ilimiz hangisidir?|İskender kebabı:Bursa|Kayısı ve Arslantepe:Malatya|Baklava ve Zeugma:Gaziantep|Künefe ve Antakya:Hatay|Kumru ve boyoz:İzmir|Tantuni ve cezerye:Mersin|Pişmaniye ve İzmit:Kocaeli|Dondurma ve tarhana cipsi:Kahramanmaraş
+0|@ ilçesi hangi ile bağlıdır?|Bergama:İzmir|Ayvalık:Balıkesir|Kaş:Antalya|Bodrum:Muğla|Safranbolu:Karabük|Amasra:Bartın|Çeşme:İzmir|Sivrihisar:Eskişehir
+1|@ il merkezi hangi coğrafi bölgededir?|Rize:Karadeniz|Sivas:İç Anadolu|Uşak:Ege|Edirne:Marmara|Mardin:Güneydoğu Anadolu|Erzurum:Doğu Anadolu|Adana:Akdeniz
+1|@ hangi denize dökülür?|Kızılırmak:Karadeniz|Büyük Menderes:Ege|Seyhan:Akdeniz|Susurluk Çayı:Marmara
+2|@ hangi ilde yer alır?|Salda Gölü:Burdur|Abant Gölü:Bolu|Uzungöl:Trabzon|Çıldır Gölü kıyısındaki Akçakale köyü:Ardahan|Eğirdir Gölü:Isparta|Tortum Şelalesi:Erzurum|Muradiye Şelalesi:Van|Düden Şelaleleri:Antalya
+1|@ hangi iki ili birbirine bağlar?|Bolu Dağı Tüneli:Bolu ve Düzce|Osmangazi Köprüsü:Kocaeli ve Yalova|Zigana Tüneli:Trabzon ve Gümüşhane|Ovit Tüneli:Rize ve Erzurum
+2|@ hangi ilimizin plaka kodudur?|35:İzmir|16:Bursa|61:Trabzon|42:Konya|27:Gaziantep|26:Eskişehir|48:Muğla|17:Çanakkale
+`)
+topic('Edebiyat',`
+0|@ hangi eserin kahramanıdır?|Raskolnikov:Suç ve Ceza|Jean Valjean:Sefiller|Gregor Samsa:Dönüşüm|Feride:Çalıkuşu|Bihter:Aşk-ı Memnu|Zeze:Şeker Portakalı|Ahab:Moby Dick|Elizabeth Bennet:Gurur ve Önyargı
+1|@ için kullanılan edebî terim nedir?|İnsan dışı varlıklara insani duygular yükleme:Kişileştirme|Bir durumu olduğundan büyük gösterme:Abartma|Karşıt kavramları birlikte kullanma:Tezat|Bir varlığı diğerine benzetme:Teşbih|İnsan dışı varlıkları konuşturma:İntak|Bilinen bir olaya dolaylı gönderme yapma:Telmih
+0|@ hangi türün özelliğidir?|Hayvanlar aracılığıyla ders verme:Fabl|Bir kişinin hayatını başkasının anlatması:Biyografi|Yazarın kendi hayatını anlatması:Otobiyografi|Gün gün tarih atılarak yazılması:Günlük|Gezilen yerlerin anlatılması:Gezi yazısı|Sahne için diyaloglarla yazılması:Tiyatro
+1|“@” şiiri kime aittir?|Sessiz Gemi:Yahya Kemal Beyatlı|Otuz Beş Yaş:Cahit Sıtkı Tarancı|İstanbul’u Dinliyorum:Orhan Veli Kanık|Kaldırımlar:Necip Fazıl Kısakürek|Merdiven:Ahmet Haşim|Anlatamıyorum:Orhan Veli Kanık|Sakarya Türküsü:Necip Fazıl Kısakürek|Yaşamaya Dair:Nâzım Hikmet
+2|@ hangi dilde kaleme alınmıştır?|İlahi Komedya:İtalyanca|Faust:Almanca|Anna Karenina:Rusça|Madame Bovary:Fransızca|Hamlet:İngilizce|Don Kişot:İspanyolca|Şehname:Farsça|Genji’nin Hikâyesi:Japonca
+2|@ ile özdeşleşen yazar kimdir?|Sherlock Holmes:Arthur Conan Doyle|Hercule Poirot:Agatha Christie|Arsène Lupin:Maurice Leblanc|Tom Sawyer:Mark Twain|Robinson Crusoe:Daniel Defoe|Gulliver:Jonathan Swift|Willy Wonka:Roald Dahl|Peter Pan:J. M. Barrie
+`)
+topic('Bilim',`
+0|@ ölçmek için hangi araç kullanılır?|Sıcaklığı:Termometre|Açık hava basıncını:Barometre|Elektrik akımını:Ampermetre|Havadaki nemi:Higrometre|Gerilimi:Voltmetre|Kuvveti:Dinamometre
+1|@ için kullanılan SI birimi hangisidir?|Kuvvet:Newton|Enerji:Joule|Güç:Watt|Frekans:Hertz|Basınç:Pascal|Elektrik direnci:Ohm|Elektrik yükü:Coulomb|Manyetik akı yoğunluğu:Tesla
+0|@ hangi maddenin formülüdür?|H₂O:Su|NaCl:Sofra tuzu|CO₂:Karbondioksit|NH₃:Amonyak|CH₄:Metan|O₃:Ozon|H₂O₂:Hidrojen peroksit|NaHCO₃:Sodyum bikarbonat
+1|@ hangi bilim dalının konusudur?|Böcekler:Entomoloji|Kuşlar:Ornitoloji|Fosiller:Paleontoloji|Mantarlar:Mikoloji|Bitkiler:Botanik|Kalıtım:Genetik|Depremler:Sismoloji|Gök cisimleri:Astronomi
+2|@ hangi bilim insanıyla ilişkilidir?|Genel görelilik:Albert Einstein|Bezelyelerle kalıtım deneyleri:Gregor Mendel|Penisilinin keşfi:Alexander Fleming|Gezegenlerin hareketine ilişkin üç yasa:Johannes Kepler|Doğal seçilim ve Türlerin Kökeni:Charles Darwin|Periyodik tablonun 1869 tarihli düzeni:Dmitri Mendeleyev|Belirsizlik ilkesi:Werner Heisenberg|Radyoaktivite üzerine iki Nobel ödülü:Marie Curie
+1|@ olayına ne ad verilir?|Katıdan doğrudan gaza geçiş:Süblimleşme|Gazdan doğrudan katıya geçiş:Kırağılaşma|Sıvıdan katıya geçiş:Donma|Katıdan sıvıya geçiş:Erime|Gazdan sıvıya geçiş:Yoğuşma|Sıvı yüzeyinden gaza geçiş:Buharlaşma
+`)
+topic('Spor',`
+0|@ bir takım oyuna kaç oyuncuyla başlar?|Futbolda:11|Basketbolda:5|Salon voleybolunda:6|Hentbolda:7|Plaj voleybolunda:2|Beyzbolda savunmada:9
+1|@ hangi spor dalında tanınmıştır?|Michael Phelps:Yüzme|Usain Bolt:Atletizm|Serena Williams:Tenis|Naim Süleymanoğlu:Halter|Michael Jordan:Basketbol|Muhammed Ali:Boks|Simone Biles:Artistik jimnastik|Mete Gazoz:Okçuluk
+0|@ hangi şehrin futbol kulübüdür?|Arsenal:Londra|Juventus:Torino|Ajax:Amsterdam|Real Betis:Sevilla|Benfica:Lizbon|Boca Juniors:Buenos Aires|Celtic:Glasgow|Inter:Milano
+1|@ hangi sporda verilen bir kupa veya unvandır?|Davis Kupası:Tenis|Stanley Kupası:Buz hokeyi|Sarı mayo (Tour de France):Bisiklet|Ryder Kupası:Golf|Larry O’Brien Kupası:Basketbol|Webb Ellis Kupası:Ragbi
+2|@ hangi ülkede düzenlendi?|1994 FIFA Dünya Kupası:ABD|1998 FIFA Dünya Kupası:Fransa|2006 FIFA Dünya Kupası:Almanya|2010 FIFA Dünya Kupası:Güney Afrika|2014 FIFA Dünya Kupası:Brezilya|2022 FIFA Dünya Kupası:Katar|1986 FIFA Dünya Kupası:Meksika|1990 FIFA Dünya Kupası:İtalya
+1|@ hangi sporla ilişkilidir?|Flöre:Eskrim|Pota:Basketbol|Minderde tuş:Güreş|Piton ve karabina:Kaya tırmanışı|Pak ve buz pateni:Buz hokeyi|Kokpit ve pit stop:Formula 1|Raket ve tüytop:Badminton|İstaka:Bilardo
+`)
+topic('Sanat',`
+0|“@” filminin yönetmeni kimdir?|Titanik:James Cameron|Yüzüklerin Efendisi – Yüzük Kardeşliği:Peter Jackson|Başlangıç:Christopher Nolan|Jurassic Park:Steven Spielberg|Baba:Francis Ford Coppola|Pulp Fiction:Quentin Tarantino|Ruhların Kaçışı:Hayao Miyazaki|Kış Uykusu:Nuri Bilge Ceylan
+1|@ hangi şehirde bulunur?|Louvre Müzesi:Paris|Prado Müzesi:Madrid|Uffizi Galerisi:Floransa|Akropolis Müzesi:Atina|British Museum:Londra|Ermitaj Müzesi:St. Petersburg|Van Gogh Müzesi:Amsterdam|Metropolitan Sanat Müzesi:New York
+0|@ hangi sanat dalını tanımlar?|Su yüzeyindeki desenleri kâğıda aktarmak:Ebru|Güzel yazı sanatı:Hat|Yazma eserleri altınla süslemek:Tezhip|Küçük renkli taşlarla görüntü oluşturmak:Mozaik|Islak sıva üzerine resim yapmak:Fresk|Renkli camlarla pencere süslemek:Vitray
+1|@ hangi müzik aletini tarif eder?|Yayla çalınan ve dizler arasında tutulan orkestra çalgısı:Viyolonsel|Pedallı ve tuşlu telli konser çalgısı:Piyano|Çift kamışlı tiz orkestra çalgısı:Obua|Sürgüsüyle tanınan bakır üflemeli:Trombon|Üçgen çerçeveli çok telli orkestra çalgısı:Arp|İki küçük zil sırası bulunan çerçeve davul:Zilli tef
+2|“@” eserinin bestecisi kimdir?|Dört Mevsim:Antonio Vivaldi|Kuğu Gölü:Pyotr İlyiç Çaykovski|Ay Işığı Sonatı:Ludwig van Beethoven|Boléro:Maurice Ravel|Mavi Tuna:Johann Strauss II|Küçük Bir Gece Müziği:Wolfgang Amadeus Mozart|Bahar Ayini:İgor Stravinski|Peer Gynt süitleri:Edvard Grieg
+2|@ hangi sanat akımıyla özdeşleşir?|Salvador Dalí:Sürrealizm|Claude Monet:Empresyonizm|Georges Braque:Kübizm|Andy Warhol:Pop art|Filippo Tommaso Marinetti:Fütürizm|Henri Matisse’in erken dönem renk deneyleri:Fovizm
+`)
+topic('Tarih',`
+0|@ hangi yıl gerçekleşti?|TBMM’nin açılışı:1920|İstanbul’un Osmanlılar tarafından fethi:1453|Amerikan Bağımsızlık Bildirgesi’nin kabulü:1776|Birinci Dünya Savaşı’nın başlaması:1914|İkinci Dünya Savaşı’nın sona ermesi:1945|İnsanın Ay’a ilk ayak basışı:1969|Türkiye’de yeni Türk harflerinin kabulü:1928|Magna Carta’nın mühürlenmesi:1215
+1|@ hangi uygarlıkla ilişkilidir?|Çivi yazısının ilk örnekleri:Sümerler|Kral Yolu’nu geliştiren Ahamenişler:Persler|Machu Picchu:İnkalar|Tenochtitlan:Aztekler|Parthenon:Antik Yunan|Hammurabi Kanunları:Babiller|Petra’daki El Hazne:Nebatiler|Karnak Tapınağı:Antik Mısır
+1|@ hangi padişah döneminde gerçekleşti?|İlk Osmanlı anayasasının ilanı:II. Abdülhamid|Yeniçeri Ocağı’nın kaldırılması:II. Mahmud|Belgrad’ın 1521’de fethi:Kanuni Sultan Süleyman|Mısır’ın 1517’de alınması:Yavuz Sultan Selim|Tanzimat Fermanı’nın ilanı:Abdülmecid|Lale Devri:III. Ahmed
+0|@ hangi şehirde gerçekleşti?|1922’de ateşkesin Mudanya ilçesinde imzalanması:Bursa|1923’te Cumhuriyet’in ilanı:Ankara|4 Eylül 1919’da ulusal kongrenin başlaması:Sivas|23 Temmuz 1919’da doğu illeri kongresinin başlaması:Erzurum|9 Eylül 1922’de Türk ordusunun Kordon’a ulaşması:İzmir|22 Haziran 1919 tarihli genelgenin yayımlanması:Amasya
+2|@ hangi antlaşmayla ilişkilidir?|Osmanlı’nın ilk büyük toprak kaybı (1699):Karlofça|Almanya ile 1919’da imzalanan barış:Versay|Türkiye’nin Boğazlar üzerindeki denetiminin 1936’da güçlenmesi:Montrö|Rusya’nın 1918’de Dünya Savaşı’ndan çekilmesi:Brest-Litovsk|Osmanlı ile Avusturya arasında 1606’da yapılan barış:Zitvatorok|Osmanlı ile İran arasında 1639’da imzalanan antlaşma:Kasr-ı Şirin
+2|@ hangi tarihî kişiyi anlatır?|Kartacalı komutan, filleriyle Alpleri geçti:Hannibal|Makedonya’dan Hindistan’a uzanan seferler yaptı:Büyük İskender|Roma’da Mart’ın İdleri’nde öldürüldü:Jül Sezar|Elba’dan döndü ve Waterloo’da yenildi:Napolyon Bonapart|İpek Yolu yolculuklarını anlatan Venedikli gezgin:Marco Polo|Hindistan’a Ümit Burnu üzerinden ulaşan Portekizli denizci:Vasco da Gama|Dünyanın çevresini dolaşan ilk seferi başlattı:Ferdinand Macellan|Uzaya çıkan ilk insan oldu:Yuri Gagarin
+`)
+topic('Doğa',`
+0|@ Hangi hayvanım?|Siyah beyaz çizgilerim var, atgillerdenim.:Zebra|Dünyanın en uzun boylu kara hayvanıyım.:Zürafa|Bambuyla beslenen siyah beyaz bir ayıyım.:Dev panda|Sekiz kolum ve üç kalbim var.:Ahtapot|Dikenlerimi savunmada kullanır, top gibi kıvrılırım.:Kirpi|Okaliptüs yapraklarıyla beslenen keseli hayvanım.:Koala|Karada en hızlı koşan memeliyim.:Çita|Boynumda yele bulunan büyük bir kediyim, sürü hâlinde yaşarım.:Aslan
+1|@ hangi hayvan grubuna girer?|Semender:İki yaşamlılar|Yarasa:Memeliler|Bukalemun:Sürüngenler|Devekuşu:Kuşlar|Denizatı:Balıklar|Akrep:Örümceğimsiler|Kelebek:Böcekler|Salyangoz:Yumuşakçalar
+0|@ hangi bitkiden elde edilir?|Çikolatanın temel hammaddesi:Kakao|Beyaz tekstil lifi veren kozalar:Pamuk|Tahin:Susam|Polenta yapımında kullanılan sarı un:Mısır|Tofu:Soya fasulyesi|Doğal mantar tıpa:Mantar meşesi
+1|@ hangi doğa olayını anlatır?|Yerin havaya yakın kısmında asılı su damlacıkları:Sis|Bulutla yer arasındaki elektrik boşalması:Yıldırım|Kar örtüsünün yamaçtan hızla kayması:Çığ|Deniz tabanındaki ani yer değiştirmeyle oluşan uzun dalgalar:Tsunami|Gece soğuyan yüzeylerde sıvı su damlalarının birikmesi:Çiy|Güneş ışığının yağmur damlalarında ayrışmasıyla oluşan renkli yay:Gökkuşağı
+2|@ hangi ekosistemi tanımlar?|Donmuş alt toprak, yosunlar ve bodur çalılar:Tundra|Kuzey kuşağında geniş iğne yapraklı ormanlar:Tayga|Tropikal otlaklarda seyrek ağaçlar:Savan|Ilıman kuşakta yarı kurak, ağaçsız otlak:Bozkır|Tropikal kıyılarda tuza dayanıklı köklü ağaçlar:Mangrov ormanı|Akdeniz ikliminde sert yapraklı çalı topluluğu:Maki
+2|@ hangi gezegenin uydusudur?|Titan:Satürn|Europa:Jüpiter|Triton:Neptün|Phobos:Mars|Miranda:Uranüs|Enceladus:Satürn|Io:Jüpiter|Deimos:Mars
+`)
+add('Spor',0,`Kadıköy’de iç saha maçlarını oynayan sarı-lacivertli kulüp hangisidir?|Fenerbahçe|Galatasaray|Beşiktaş|Trabzonspor
+Bordo-mavi renkleriyle tanınan Karadeniz ekibi hangisidir?|Trabzonspor|Samsunspor|Çaykur Rizespor|Giresunspor
+Kara Kartal lakabı hangi Türk kulübüne aittir?|Beşiktaş|Konyaspor|Galatasaray|Bursaspor
+İzmir’in sarı-kırmızılı futbol kulübü hangisidir?|Göztepe|Altay|Karşıyaka|Altınordu
+Türkiye A Millî Futbol Takımı’nın yaygın lakabı hangisidir?|Ay-Yıldızlılar|Sambacılar|Portakallar|Panzerler
+Bir futbolcu tek maçta üç gol attığında hangi ifade kullanılır?|Hat-trick|Asist|Röveşata|Panenka
+Futbolda son pasıyla golü hazırlayan oyuncu ne yapmış olur?|Asist|Korner|Ofsayt|Degaj
+Top savunmacıya çarpıp kendi kale çizgisinden dışarı çıktı. Gol yoksa rakip ne kullanır?|Köşe vuruşu|Taç atışı|Kale vuruşu|Santra
+Futbol maçının normal süresi kaç dakikadır?|90|80|100|120
+Bir takım 4 galibiyet, 2 beraberlik ve 1 mağlubiyetle Süper Lig’de kaç puan toplar?|14|12|13|16
+Futbolda aynı maçta ikinci sarı kartı gören oyuncuya hangi kart gösterilir?|Kırmızı|Yeşil|Mavi|Beyaz
+Basketbolda başarılı bir serbest atış kaç sayı kazandırır?|1|2|3|4
+Voleybolda savunmada uzmanlaşan ve farklı renkte forma giyen oyuncu kimdir?|Libero|Pasör|Smaçör|Orta oyuncu
+Teniste sıfır puanı hangi sözcük ifade eder?|Love|Deuce|Ace|Let`)
+add('Spor',1,`Galatasaray’ın 2000 UEFA Kupası zaferinde teknik direktör kimdi?|Fatih Terim|Şenol Güneş|Mustafa Denizli|Mircea Lucescu
+Türkiye 2002 Dünya Kupası’nı kaçıncı bitirdi?|Üçüncü|İkinci|Dördüncü|Birinci
+Arda Güler 2023’te Fenerbahçe’den hangi takıma transfer oldu?|Real Madrid|Barcelona|Milan|Arsenal
+Fenerbahçe’de 10 numaralı formayı giyen Alex de Souza hangi ülkenin millî takımında oynadı?|Brezilya|Arjantin|Portekiz|Uruguay
+Galatasaray’da uzun yıllar kalecilik yapan Fernando Muslera hangi ülkenin millî formasını giydi?|Uruguay|Paraguay|Şili|Arjantin
+Siyah-beyazlı Altay ile yeşil-kırmızılı Karşıyaka hangi şehrin takımlarıdır?|İzmir|Bursa|Ankara|Adana
+MKE Ankaragücü ile hangi kulüp arasındaki maç Ankara derbisidir?|Gençlerbirliği|Sivasspor|Sakaryaspor|Eskişehirspor
+Futbolda 4-2-3-1 dizilişindeki ilk 4 hangi hattı gösterir?|Savunma|Forvet|Hücum orta saha|Kaleci
+Hangisinden topu doğrudan alan bir futbolcu ofsaytla cezalandırılamaz?|Taç atışı|Direkt serbest vuruş|Endirekt serbest vuruş|Takım arkadaşının ara pası
+Bir takımın attığı gol 47, yediği gol 29 ise genel averajı kaçtır?|+18|+16|+19|+76
+Basketbolda bir oyuncunun sayı, asist ve ribaundda çift haneye ulaşmasına ne denir?|Triple-double|Double fault|Alley-oop|Pick and roll
+Salon voleybolunda karar seti en az iki farkla normalde kaç sayıda kazanılır?|15|21|25|30
+Formula 1’de damalı bayrak neyi bildirir?|Yarışın bitişini|Pistin kaygan olduğunu|Pit yolunun kapandığını|Geçiş yasağını
+Teniste 40-40 eşitliğine ne ad verilir?|Deuce|Break|Ace|Slice`)
+add('Spor',2,`Futbolda hangi vuruştan rakip kaleye doğrudan gol atılamaz?|Endirekt serbest vuruş|Korner|Kale vuruşu|Başlama vuruşu
+Standart bir futbol maçında bir takımın sahadaki oyuncu sayısı kaçın altına düşerse maç devam edemez?|7|8|9|6
+FIBA kurallarında bir takım topu kendi geri sahasından ön sahaya kaç saniye içinde geçirmelidir?|8|5|10|14
+Bir tenis oyuncusu kendi servis oyununu tek puan vermeden dört doğrudan servis sayısıyla kazanırsa kaç ace yapmıştır?|4|3|5|6`)
+add('Süper Lig',0,`“Sarı Kanaryalar” denince hangi takım akla gelir?|Fenerbahçe|Galatasaray|Ankaragücü|Kayserispor
+Hangi iki takım arasındaki maç “Kıtalararası Derbi” olarak bilinir?|Fenerbahçe – Galatasaray|Beşiktaş – Galatasaray|Fenerbahçe – Beşiktaş|Trabzonspor – Fenerbahçe
+Galatasaray hangi hayvanla simgelenir?|Aslan|Kartal|Timsah|Kanarya
+Bursaspor taraftarları gol sonrası hangi hayvanın yürüyüşünü taklit eden sevinçle tanınır?|Timsah|Kaplan|Panter|Kartal
+Trabzonspor hangi bölgeden bir takımdır?|Karadeniz|Ege|Akdeniz|İç Anadolu
+Konyaspor’un geleneksel renkleri hangileridir?|Yeşil-beyaz|Kırmızı-siyah|Sarı-kırmızı|Bordo-mavi
+Hangi kulübün formasında çift başlı kartal figürüyle karşılaşabilirsin?|Konyaspor|Sivasspor|Antalyaspor|Kasımpaşa
+Sarı-kırmızılı ekiplerden hangisi İç Anadolu’yu temsil eder?|Kayserispor|Göztepe|Galatasaray|Yeni Malatyaspor
+Mauro Icardi Türkiye’de hangi kulübün formasıyla gol kralı oldu?|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor
+Fenerbahçe’nin Brezilyalı yıldızı Alex de Souza hangi mevkide tanındı?|Ofansif orta saha|Kaleci|Stoper|Sağ bek
+Beşiktaş’ın Portekizli yıldızı Quaresma’nın ayağının dışıyla yaptığı vuruşa ne denir?|Trivela|Panenka|Röveşata|Vole
+Volkan Demirel, Fenerbahçe’de hangi mevkide oynadı?|Kaleci|Sol bek|Santrfor|Ön libero
+Galatasaray’ın efsanevi 10 numarası Gheorghe Hagi hangi ülkenin millî takımında oynadı?|Romanya|Bulgaristan|Macaristan|Polonya
+Vodafone Arena adıyla 2016’da açılan stadyum hangi kulübün evidir?|Beşiktaş|Başakşehir|Kasımpaşa|Fenerbahçe
+“Yiğidolar” lakabıyla bilinen takım hangisidir?|Sivasspor|Samsunspor|Konyaspor|Kayserispor
+Süper Lig’de bir takımın forması üzerindeki her şampiyonluk yıldızı kaç lig şampiyonluğunu temsil eder?|5|3|4|10
+Hangisi bir Antalya ekibidir?|Alanyaspor|Bodrum FK|Göztepe|Çaykur Rizespor
+Süper Lig’de Göztepe’nin Gürsel Aksel Stadı’nda oynadığı bir maçı izlemek için hangi şehre gitmelisin?|İzmir|Bursa|Eskişehir|Manisa`)
+add('Süper Lig',1,`2021-22 sezonunda Trabzonspor’u şampiyonluğa taşıyan teknik direktör kimdi?|Abdullah Avcı|Ünal Karaman|Şenol Güneş|Ersun Yanal
+Bursaspor’un 2009-10 sezonundaki şampiyonluğunda takımın başında kim vardı?|Ertuğrul Sağlam|Hikmet Karaman|Şenol Güneş|Samet Aybaba
+Başakşehir ve Galatasaray ile Süper Lig şampiyonluğu yaşayan teknik direktör kimdir?|Okan Buruk|Fatih Terim|Abdullah Avcı|Sergen Yalçın
+2020-21 sezonunda Beşiktaş’ı lig şampiyonu yapan eski 10 numarası kimdi?|Sergen Yalçın|Rıza Çalımbay|Samet Aybaba|Tayfur Havutçu
+Hangisi Süper Lig’de hem Fenerbahçe hem de Galatasaray forması giydi?|Emre Belözoğlu|Alex de Souza|Metin Oktay|Selçuk İnan
+Türkiye’nin dört büyük kulübünde de futbol oynayan isim hangisidir?|Sergen Yalçın|Arda Turan|Rıdvan Dilmen|Rüştü Reçber
+Robin van Persie, Fenerbahçe’ye hangi İngiliz kulübünden geldi?|Manchester United|Arsenal|Chelsea|Liverpool
+Didier Drogba ve Wesley Sneijder Türkiye’de hangi takımda birlikte oynadı?|Galatasaray|Beşiktaş|Fenerbahçe|Başakşehir
+Beşiktaş’ta oynayan “Atiba”nın soyadı nedir?|Hutchinson|Larin|Davies|David
+Fenerbahçe’nin eski kaptanı “Ordinaryüs” lakaplı futbolcu kimdir?|Lefter Küçükandonyadis|Can Bartu|Cemil Turan|Aykut Kocaman
+Galatasaray’ın “Taçsız Kral” lakaplı golcüsü kimdir?|Metin Oktay|Tanju Çolak|Gündüz Kılıç|Bülent Korkmaz
+“Metin, Ali, Feyyaz” üçlüsü hangi takımın hücum hattıyla özdeşleşti?|Beşiktaş|Trabzonspor|Bursaspor|Fenerbahçe
+Fenerbahçe’nin “Sarı Lacivert” renkleriyle aynı renkleri taşıyan Ankara kulübü hangisidir?|MKE Ankaragücü|Gençlerbirliği|Hacettepe|Ankara Demirspor
+Trabzonspor’un 2021-22 şampiyonluğunda kaleyi koruyan kaptanı kimdi?|Uğurcan Çakır|Onur Kıvrak|Tolga Zengin|Volkan Babacan
+Galatasaray’ın Florya’daki tarihî tesisleri hangi eski futbolcunun adını taşır?|Metin Oktay|Fatih Terim|Mustafa Denizli|Gündüz Kılıç
+Hangi ikili Adana derbisinde karşı karşıya gelir?|Adanaspor – Adana Demirspor|Adanaspor – Hatayspor|Adana Demirspor – Mersin İdman Yurdu|Adanaspor – Gaziantepspor
+Fenerbahçe’nin 2007-08 sezonunda lig gol kralı olan forveti kimdi?|Semih Şentürk|Deivid|Mateja Kežman|Alex de Souza
+Mario Gomez 2015-16 sezonunda gol krallığını hangi formayla kazandı?|Beşiktaş|Galatasaray|Fenerbahçe|Bursaspor`)
+add('Süper Lig',2,`Galatasaray 2023-24 sezonunu 33 galibiyet ve 3 beraberlikle kaç puanda tamamladı?|102|99|100|105
+2020-21’de Beşiktaş ile Galatasaray ligi aynı puanla bitirdi. Genel averajları arasında kaç gol fark vardı?|1|2|3|4
+Trabzonspor 2021-22’de lig şampiyonluğuna kaç yıl aradan sonra ulaştı?|38|28|34|42
+1987-88’de Tanju Çolak, Galatasaray formasıyla ligde kaç gol kaydetti?|39|35|36|41
+Tanju Çolak, Galatasaray ve Fenerbahçe dışında hangi takımda gol kralı oldu?|Samsunspor|Trabzonspor|Altay|Ankaragücü
+2001-02’de İlhan Mansız ile gol krallığını paylaşan Galatasaraylı kimdi?|Arif Erdem|Ümit Karan|Hasan Şaş|Serkan Aykut
+1979-80’de Altay formasıyla gol krallığını paylaşan, sonradan teknik direktör olan isim kimdi?|Mustafa Denizli|Fatih Terim|Şenol Güneş|Yılmaz Vural
+2019-20 gol kralı Alexander Sørloth, Trabzonspor’da o lig sezonunda kaç gol attı?|24|21|27|30
+2011-12’de Trabzonspor formasıyla 33 lig golü atan isim kimdi?|Burak Yılmaz|Umut Bulut|Fatih Tekke|Gökhan Ünal
+2021-22 gol kralı Umut Bozok o sezon hangi takımda oynuyordu?|Kasımpaşa|Trabzonspor|Başakşehir|Konyaspor
+2017-18’de Bafétimbi Gomis kaç lig golüyle gol kralı oldu?|29|26|31|33
+2004-05 sezonunda 31 golle zirveye çıkan Trabzonsporlu kimdi?|Fatih Tekke|Gökdeniz Karadeniz|Hami Mandıralı|Şota Arveladze
+İstanbul dışından Türkiye’nin en üst profesyonel liginde şampiyon olan ilk kulüp hangisidir?|Trabzonspor|Bursaspor|Eskişehirspor|Göztepe
+1991-92 sezonunu yenilgisiz şampiyon tamamlayan takım hangisidir?|Beşiktaş|Fenerbahçe|Galatasaray|Trabzonspor
+1988-89 sezonunda 103 lig golü atan ekip hangisidir?|Fenerbahçe|Galatasaray|Beşiktaş|Sarıyer
+1996-97’den 1999-2000’e kadar dört sezon üst üste şampiyon olan takım hangisidir?|Galatasaray|Trabzonspor|Fenerbahçe|Beşiktaş
+2005-06’nın son haftasında Fenerbahçe hangi deplasmanda berabere kalarak şampiyonluğu kaçırdı?|Denizlispor|Sivasspor|Konyaspor|Gaziantepspor
+2011-12 Süper Final’in son maçında Galatasaray şampiyonluğunu hangi semtte ilan etti?|Kadıköy|Şişli|Beşiktaş|Başakşehir`)
+add('Türkiye',0,`Bergama’nın Kozak Yaylası hangi ürünle ünlüdür?|Çam fıstığı|Antep fıstığı|Fındık|Kestane
+Bergama’da teleferikle çıkıp antik tiyatroyu görebileceğin yer neresidir?|Akropol|Kızıl Avlu|Asklepion|Bergama Arastası
+Bergama’nın antik çağdaki adı hangisidir?|Pergamon|Ephesos|Smyrna|Miletos
+Bergama’nın geleneksel tulum ürünü hangi yiyecektir?|Peynir|Ekmek|Helva|Sucuk`)
+add('Türkiye',1,`Bergama Belediyespor’un maçlarına ev sahipliği yapan stadın adı hangi tarihtir?|14 Eylül|9 Eylül|19 Mayıs|30 Ağustos
+Bergama’da hayvan derisinden hazırlanan yazı malzemesi hangisidir?|Parşömen|Papirüs|Kil tablet|Bambu levha
+Bergama’daki antik tedavi merkezinin adı nedir?|Asklepion|Agora|Odeon|Hipodrom
+Bergama’nın da içinde bulunduğu ovanın içinden geçen ve antik adı Kaikos olan akarsu hangisidir?|Bakırçay|Gediz|Küçük Menderes|Büyük Menderes`)
+add('Türkiye',2,`Bergama’daki Serapeion halk arasında hangi adla bilinir?|Kızıl Avlu|Taş Han|Çukur Han|Beyaz Saray
+Bergama doğumlu, Roma imparatorlarına da hekimlik yapmış antik tıp bilgini kimdir?|Galenos|Hipokrat|Dioskorides|Soranus
+Bergama Kermesi ilk kez hangi yıl düzenlendi?|1937|1923|1945|1952
+Bergama Çok Katmanlı Kültürel Peyzaj Alanı UNESCO Dünya Mirası Listesi’ne hangi yıl girdi?|2014|2004|2010|2018`)
+topic('Sinema ve Dizi',`
+0|“@” karakterini hangi Türk dizisinde izledik?|Polat Alemdar:Kurtlar Vadisi|Yamaç Koçovalı:Çukur|Behlül Haznedar:Aşk-ı Memnu|Ramiz Dayı:Ezel|Burhan Altıntop:Avrupa Yakası|İsmail Abi:Leyla ile Mecnun
+0|@ rolüyle tanınan oyuncu kimdir?|Hababam Sınıfı’nda Mahmut Hoca:Münir Özkul|Hababam Sınıfı’nda Hafize Ana:Adile Naşit|Tosun Paşa’da Şaban:Kemal Sunal|Kibar Feyzo’da Maho Ağa:Şener Şen|G.O.R.A.’da Arif:Cem Yılmaz|Recep İvedik:Şahan Gökbakar
+0|Hangi filmde @?|Jack ve Rose bir yolcu gemisinde tanışır:Titanik|Kevin Noel tatilinde evde unutulur:Evde Tek Başına|bir palyaço balığı kayıp oğlunu arar:Kayıp Balık Nemo|oyuncaklar insanlar yokken canlanır:Oyuncak Hikâyesi|bir fare Paris’te yemek yapar:Ratatuy|yaşlı bir adam evini balonlarla uçurur:Yukarı Bak
+1|@ hangi dizinin ana karakterlerinden biridir?|Walter White:Breaking Bad|Michael Scofield:Prison Break|Eleven:Stranger Things|Jon Snow:Game of Thrones|Chandler Bing:Friends|Thomas Shelby:Peaky Blinders
+1|“@” denince hangi başrol oyuncusu akla gelir?|Forrest Gump:Tom Hanks|Gladyatör (2000):Russell Crowe|Karayip Korsanları’nda Jack Sparrow:Johnny Depp|Rocky:Sylvester Stallone|Matrix’te Neo:Keanu Reeves|Joker (2019):Joaquin Phoenix
+1|@ hangi sinema terimini anlatır?|Çekilen görüntüleri seçip birleştirme:Kurgu|Diyalogları başka bir dilde yeniden seslendirme:Dublaj|Oyuncunun doğaçlama sözü veya hareketi:Tuluat|Bir yapımın kısa tanıtım videosu:Fragman|Tek seferde kesintisiz çekilen görüntü:Plan|Oyuncunun riskli hareketini üstlenen kişi:Dublör
+2|@ hangi ülkenin sinemasıyla özdeşleşir?|Akira Kurosawa:Japonya|Federico Fellini:İtalya|Pedro Almodóvar:İspanya|Ingmar Bergman:İsveç|Bong Joon-ho:Güney Kore|Abbas Kiyarüstemi:İran
+2|@ hangi film festivalinin büyük ödülüdür?|Altın Palmiye:Cannes|Altın Aslan:Venedik|Altın Ayı:Berlin|Altın Portakal:Antalya|Altın Koza:Adana|Kristal Küre:Karlovy Vary
+2|“@” filmini kim yönetti?|Babam ve Oğlum:Çağan Irmak|Eşkıya:Yavuz Turgul|Bir Zamanlar Anadolu’da:Nuri Bilge Ceylan|Selvi Boylum Al Yazmalım:Atıf Yılmaz|Susuz Yaz:Metin Erksan|Muhsin Bey:Yavuz Turgul
+`)
+topic('Yemek',`
+0|@ hangi mutfakla özdeşleşmiştir?|Suşi:Japonya|Pizza:İtalya|Taco:Meksika|Paella:İspanya|Kruvasan:Fransa|Kimchi:Güney Kore
+0|@ yapımında ana malzeme hangisidir?|Humus:Nohut|Guacamole:Avokado|Klasik mücver:Kabak|Haydari:Süzme yoğurt|Kısır:İnce bulgur|Marzipan:Badem
+0|Hangisi @?|şerbetli ve kat kat yufkalı bir tatlıdır:Baklava|pirinçle yapılan bir sütlü tatlıdır:Sütlaç|tuzlu peynir ve tel kadayıfla hazırlanır:Künefe|havuç, tarçın ve cevizle yapılabilen bir hamur işidir:Kek|meyvelerin şekerli suda pişirilmesiyle elde edilen içecektir:Komposto|üzüm suyunun kaynatılıp koyulaştırılmasıyla hazırlanır:Pekmez
+1|@ hangi ilimizin mutfağıyla ünlüdür?|Çibörek:Eskişehir|Cağ kebabı:Erzurum|Etli ekmek:Konya|Testi kebabıyla bilinen Avanos:Nevşehir|İnegöl köftesi:Bursa|Akçaabat köftesi:Trabzon
+1|@ tarifi hangi yemeği anlatır?|Köz patlıcanlı beğendinin üzerine et konur:Hünkârbeğendi|Patlıcanın ortası yarılır ve kıymalı harçla doldurulur:Karnıyarık|Yufkaya sarılı kebap yoğurt ve sosla sunulur:Beyti sarma|Küp doğranmış et sac üzerinde pişirilir:Sac kavurma|Küçük hamur bohçaları sarımsaklı yoğurtla servis edilir:Mantı|Pirinçli harç asma yaprağına sarılır:Yaprak sarma
+1|@ için hangi mutfak gereci en uygundur?|Hamuru ince yufka hâlinde açmak:Oklava|Limon kabuğundan ince parçalar almak:Rende|Baharatları döverek ezmek:Havan|Unun içindeki topakları ayırmak:Elek|Çorbayı tencereden kâseye aktarmak:Kepçe|Kızgın yağdan lokmaları süzerek almak:Kevgir
+2|@ hangi teknikle açıklanır?|Kabı sıcak su dolu başka bir kabın içinde ısıtmak:Benmari|Sebzeleri kısa süre kaynatıp buzlu suya almak:Blanşe etmek|Yiyeceği vakumlu poşette kontrollü sıcaklıkta pişirmek:Sous vide|Sıvıyı kaynatıp hacmini azaltmak:Çektirme|Yemeğin üstünü fırında kızartmak:Gratine etmek|Eti pişirmeden önce aromalı karışımda bekletmek:Marine etmek
+2|@ için kullanılan temel malzeme hangisidir?|İtalyan risottosu:Arborio pirinci|Japon miso ezmesi:Soya fasulyesi|Klasik pesto alla genovese sosunun yeşilini veren ot:Fesleğen|Tahin helvasındaki tahin:Susam|Fransız merenginin köpüğünü oluşturan malzeme:Yumurta akı|Geleneksel tiramisunun kremasındaki peynir:Mascarpone
+2|@ hangi fırıncılık terimidir?|Hamuru şekillendirmeden önce eşit porsiyonlara ayırınca elde edilen parça:Beze|Hamur yüzeyine fırın öncesi çizik atma:Bıçak atma|Un ve suyun yoğurmadan önce birlikte dinlendirilmesi:Otoliz|Kat kat tereyağı ve hamur oluşturma:Laminasyon|Hamurun ana yoğurmadan önce hazırlanan fermente karışımı:Ön maya|Şekil verilmiş ekmeğin fırına girmeden önce kabarması:Son mayalama
+`)
+topic('Teknoloji',`
+0|@ için hangi araç kullanılır?|Basılı bir belgeyi dijital ortama aktarmak:Tarayıcı cihaz|Bilgisayardaki bir metni kâğıda basmak:Yazıcı|Ekran imlecini masada hareket ettirerek yönetmek:Fare|Konuşmayı ses kaydına dönüştürmek:Mikrofon|Görüntüyü duvara yansıtmak:Projeksiyon cihazı|Sesi çevreye duyurmak:Hoparlör
+0|@ hangi cihaz veya ürün grubundadır?|Android:İşletim sistemi|Firefox:Web tarayıcısı|Bluetooth:Kablosuz iletişim teknolojisi|USB-C:Bağlantı tipi|SSD:Depolama birimi|OLED:Ekran teknolojisi
+0|Hangi dosya uzantısı @?|sıkıştırılmış ses için kullanılır:MP3|sayfa düzenini koruyan belge biçimidir:PDF|saydam arka planlı görselleri destekleyen resim biçimidir:PNG|birden fazla dosyayı arşivler:ZIP|Excel çalışma kitabını belirtir:XLSX|video taşımak için yaygın kullanılan kapsayıcıdır:MP4
+1|Windows’ta @ için hangi kısayol yaygın olarak kullanılır?|kopyalamak:Ctrl + C|yapıştırmak:Ctrl + V|kesmek:Ctrl + X|son işlemi geri almak:Ctrl + Z|tümünü seçmek:Ctrl + A|belgeyi kaydetmek:Ctrl + S
+1|@ hangi bilgisayar bileşenidir?|Genel işlemleri yürüten merkezî birim:CPU|Görüntü işleme konusunda uzmanlaşan birim:GPU|Çalışan programların geçici belleği:RAM|Bileşenleri birbirine bağlayan ana devre kartı:Anakart|Şebeke elektriğini bilgisayarın kullanacağı gerilimlere çeviren parça:Güç kaynağı|İşlemci üzerindeki ısıyı dağıtan metal parça:Soğutucu blok
+1|@ hangi birimle ifade edilir?|Ekran yenileme frekansı:Hz|Görüntünün saniyedeki kare sayısı:FPS|Ağ gecikmesi için yaygın zaman birimi:ms|Veri aktarımında saniyede milyon bit:Mbps|Telefon bataryasının elektrik yükü kapasitesi:mAh|Ekran köşegeninin yaygın uzunluk birimi:İnç
+2|@ için hangi teknoloji kullanılır?|Web sayfasının yapısını işaretlemek:HTML|Web sayfasının renk ve yerleşimini tanımlamak:CSS|İlişkisel veritabanında sorgu yazmak:SQL|Sürüm geçmişini dağıtık biçimde tutmak:Git|Alan adını IP adresine çözümlemek:DNS|Cihazlara otomatik IP yapılandırması vermek:DHCP
+2|@ hangi terimi ifade eder?|Bir işlemcide paralel çalışabilen fiziksel işlem birimi:Çekirdek|Sık erişilen veriyi yakında tutan hızlı bellek:Önbellek|Kaynak kodu hedef koda dönüştüren program:Derleyici|Bir işlemi adım adım tanımlayan yöntem:Algoritma|Bir programın başka yazılımlara sunduğu arayüz:API|Fiziksel makineyi yazılımla taklit eden çalışma ortamı:Sanal makine
+2|@ hangi sensörle ilişkilidir?|Telefonun açısal hızını ölçmek:Jiroskop|Doğrusal ivmeyi algılamak:İvmeölçer|Dünya’nın manyetik alanını ölçmek:Manyetometre|Görüşmede telefonu kulağa yaklaştırınca ekranı kapatmak:Yakınlık sensörü|Ortam aydınlığına göre ekran parlaklığını ayarlamak:Işık sensörü|Parmak ucundaki çizgileri okumak:Parmak izi sensörü
+`)
+topic('Dünya Futbolu',`
+0|@ hangi ülkenin millî formasını giydi?|Lionel Messi:Arjantin|Cristiano Ronaldo:Portekiz|Neymar:Brezilya|Kylian Mbappé:Fransa|Luka Modrić:Hırvatistan|Mohamed Salah:Mısır
+0|@ hangi ülkenin lig sisteminde mücadele eder?|Liverpool:İngiltere|Barcelona:İspanya|Napoli:İtalya|Borussia Dortmund:Almanya|Paris Saint-Germain:Fransa|Porto:Portekiz
+0|@ hangi iki kulübün karşılaşmasıdır?|El Clásico:Real Madrid ve Barcelona|Manchester derbisi:Manchester United ve Manchester City|Milano derbisi:Milan ve Inter|Arjantin’de Superclásico:Boca Juniors ve River Plate|Kuzey Londra derbisi:Arsenal ve Tottenham|Glasgow’da Old Firm:Celtic ve Rangers
+1|@ hangi kulübün iç saha maçlarıyla özdeşleşir?|Anfield:Liverpool|Old Trafford:Manchester United|Santiago Bernabéu:Real Madrid|Camp Nou:Barcelona|Stamford Bridge:Chelsea|Emirates Stadyumu:Arsenal
+1|@ hangi futbolcunun lakabıdır?|El Fenómeno:Ronaldo Nazário|La Pulga:Lionel Messi|Zizou:Zinedine Zidane|Il Capitano (Roma):Francesco Totti|El Niño (Liverpool):Fernando Torres|Kara Örümcek:Lev Yaşin
+1|@ millî takımının yaygın lakabı hangisidir?|Brezilya:Seleção|İtalya:Azzurri|Fransa:Les Bleus|Arjantin:Albiceleste|İngiltere:Üç Aslan|Japonya:Samuray Mavileri
+2|@ hangi teknik direktörün başarısıdır?|Porto ile 2004 Şampiyonlar Ligi zaferi:José Mourinho|Manchester United ile 1999’da üç kupa:Alex Ferguson|Arsenal ile 2003-04 lig sezonunu yenilgisiz bitirmek:Arsène Wenger|Leicester City ile 2015-16 lig şampiyonluğu:Claudio Ranieri|Barcelona ile 2009’da altı kupa:Pep Guardiola|Liverpool ile 2019 Şampiyonlar Ligi zaferi:Jürgen Klopp
+2|@ Dünya Kupası finalini kaybeden takım hangisiydi?|2022:Fransa|2018:Hırvatistan|2014:Arjantin|2010:Hollanda|2002:Almanya|1998:Brezilya
+2|@ hangi kulüple Şampiyonlar Ligi kupasını kaldırdı?|Didier Drogba (2012):Chelsea|Steven Gerrard (2005):Liverpool|Diego Milito (2010):Inter|Andrés Iniesta (2009):Barcelona|Arjen Robben (2013):Bayern Münih|Kaká (2007):Milan
+`)
+topic('Türkçe',`
+0|“@” kelimesinin eş anlamlısı hangisidir?|Yanıt:Cevap|Konuk:Misafir|Yürek:Kalp|Vatan:Yurt|Sözcük:Kelime|Anı:Hatıra
+0|“@” sözcüğünün zıt anlamlısı hangisidir?|Cesur:Korkak|Cömert:Cimri|Geniş:Dar|Sakin:Hareketli|Derin:Sığ|Doğal:Yapay
+0|“@” deyimi ne anlama gelir?|Etekleri zil çalmak:Çok sevinmek|Kulak kesilmek:Dikkatle dinlemek|Küplere binmek:Çok öfkelenmek|Gözden düşmek:Değerini yitirmek|Dili tutulmak:Konuşamaz hâle gelmek|İpe un sermek:Bahane bulup işi ertelemek
+1|“@” atasözünün devamı nedir?|Damlaya damlaya:göl olur|Sakla samanı:gelir zamanı|Ağaç yaşken:eğilir|İşleyen demir:ışıldar|Ayağını:yorganına göre uzat|Bir elin nesi var:iki elin sesi var
+1|“@” cümlesinin öznesi hangisidir?|Akşam eve ablam geldi.:Ablam|Bahçede kediler uyuyor.:Kediler|Pencereyi sabah Ahmet açtı.:Ahmet|Sokağı yağmur yıkadı.:Yağmur|Masadan iki bardak düştü.:İki bardak|Bugün vapur gecikti.:Vapur
+1|@ hangi noktalama işaretinin görevidir?|Doğrudan sorulan sorunun sonuna gelmek:Soru işareti|Tamamlanmamış cümlenin sonuna gelmek:Üç nokta|Özel ada gelen çekim ekini ayırmak:Kesme işareti|Satır sonunda bölünen kelimeyi göstermek:Kısa çizgi|Yazıda konuşmayı satır başında göstermek:Uzun çizgi|Kendisinden sonra örnek verilecek cümlenin sonuna gelmek:İki nokta
+2|“@” örneğinde hangi ses olayı vardır?|Kitap → kitabı:Ünsüz yumuşaması|Burun → burnu:Ünlü düşmesi|Ağaç → ağaçta:Ünsüz benzeşmesi|Affetmek (af + etmek):Ünsüz türemesi|Bekle → bekliyor:Ünlü daralması|Azıcık (az + cık):Ünlü türemesi
+2|“@” ifadesindeki ilk sözcüğün türü nedir?|Güzel çiçek:Sıfat|Hızla yürüdü:Zarf|Ben geldim:Zamir|Çünkü yoruldum:Bağlaç|Eyvah, geç kaldık:Ünlem|Çocuklar gülüyor:İsim
+2|“@” hangi anlama gelir?|Müphem:Belirsiz|Mütevazı:Alçak gönüllü|Müstesna:Seçkin|Müteakip:Ardından gelen|Muvaffak:Başarılı|Münferit:Tek başına olan
+`)
+function puzzle(d,q,result,wrong){
+ add('Mantık',d,[q,result,...wrong].join('|'))
+}
+function numberPuzzle(d,q,x){
+ const gap=Math.max(1,Math.floor(x/10))
+ puzzle(d,q,x,[x-gap,x+gap,x+2*gap])
+}
+{
+ const n=3,price=n*20
+ numberPuzzle(0,`Bir yarışta ${n}. sıradaki kişiyi geçtin. Kaçıncı sıraya çıktın?`,n)
+ numberPuzzle(0,`Bir fırında ${n} tepsinin her birinde 12 poğaça var. 7 tanesi satılırsa kaç tane kalır?`,12*n-7)
+ numberPuzzle(0,`${price} TL’lik bir ürüne %25 indirim yapıldı. Yeni fiyat kaç TL?`,price*3/4)
+ numberPuzzle(1,`${n} kişi birbiriyle birer kez tokalaşırsa toplam kaç tokalaşma olur?`,n*(n-1)/2)
+ numberPuzzle(1,`Bir kümeste tavuklarla tavşanların toplam sayısı ${n+4}. Toplam ${4*n+8} ayak sayılıyor. Kaç tavşan var?`,n)
+ numberPuzzle(1,`Saat tam ${n} iken akrep ile yelkovan arasındaki küçük açı kaç derecedir?`,Math.min(n,12-n)*30)
+ numberPuzzle(2,`Bir kitapta 1’den ${n*10+5}’e kadar tüm sayfa numaralarını yazmak için toplam kaç rakam kullanılır?`,2*(n*10+5)-9)
+ numberPuzzle(2,`${n+1} farklı renkte çorap var ve her renkten 5 tane bulunuyor. Karanlıkta aynı renkten 3 çorabı garanti etmek için en az kaç tane çekmelisin?`,2*(n+1)+1)
+ numberPuzzle(2,`Bir bakteri grubu her dakika iki katına çıkıyor. ${n*5} dakikada kap tamamen doluyorsa kaçıncı dakikada çeyreği doludur?`,n*5-2)
+}
+add('Mantık',0,`Dün pazartesiyse yarından sonraki gün hangisidir?|Perşembe|Salı|Çarşamba|Cuma
+Bir ailede üç kız kardeşin her birinin aynı tek erkek kardeşi var. Toplam kaç kardeş var?|4|3|5|6
+Bir masanın dört köşesinden biri düz bir kesikle kesiliyor. Masanın kaç köşesi olur?|5|3|4|6
+Bir sepetteki 8 elmadan 3 tanesini aldın. Senin elinde kaç elma var?|3|5|8|11
+Bir yılda kaç ayın en az 28 günü vardır?|12|1|2|11
+Ayşe, Ece’den uzun. Ece de Can’dan uzun. En kısa kim?|Can|Ece|Ayşe|Belirlenemez
+Bir çiftçi 17 koyunundan 9’u hariç hepsini sattı. Kaç koyunu kaldı?|9|8|17|0
+5, 10, 20, 40 dizisinde her adımda sayı ikiye katlanıyor. Sırada ne var?|80|50|60|70
+Bir kilo pamukla bir kilo demiri aynı terazide karşılaştırırsan ne olur?|Eşit gelirler|Demir ağır gelir|Pamuk ağır gelir|Rengine bağlıdır
+Bir çarşambadan tam 14 gün sonrası hangi gündür?|Çarşamba|Pazartesi|Salı|Perşembe
+Ormanda 4 kuş ve 2 tavşan duruyor. Toplam kaç ayak var?|16|12|14|18
+Bir sırada baştan 5., sondan 4. isen sırada kaç kişi vardır?|8|9|10|7
+Kuzeye bakarken önce sağa sonra iki kez sola 90 derece dönersen hangi yöne bakarsın?|Batı|Doğu|Güney|Kuzey
+10 mumun 3’ü söndü. Diğerleri tamamen eriyip bittiğinde kaç mum kalır?|3|7|10|0
+2 deste kalemle 1 düzine kalem toplam kaç kalem eder?|32|24|30|36`)
+add('Mantık',1,`Bir baba 40, oğlu 10 yaşında. Kaç yıl sonra babanın yaşı oğlunun iki katı olur?|20|10|15|30
+Bir salyangoz gündüz 3 metre çıkıp gece 2 metre kayıyor. 7 metrelik duvarın tepesine kaçıncı gün varır?|5|4|6|7
+Bir saatin ilk vuruşundan dördüncü vuruşuna kadar geçen süre 6 saniye. Eşit aralıklarla 7 kez vurması kaç saniye sürer?|12|10|14|16
+Bir çubuk her kesimde tek bir parçadan kesiliyor. 8 parça için kaç kesim gerekir?|7|4|8|9
+Bir sayının yarısı ile çeyreği toplam 18 ise sayı kaçtır?|24|36|12|30
+A, B’den önce, C ise A’dan önce bitiriyor. Üç kişinin bitiriş sırası nedir?|C-A-B|A-C-B|B-C-A|C-B-A
+1, 1, 2, 3, 5, 8 dizisinde her sayı önceki ikisinin toplamı. Sırada ne var?|13|11|14|16
+Günde 5 dakika geri kalan saat, 12 gün sonra kaç dakika geri kalır?|60|50|55|65
+4 makine 4 dakikada 4 ürün yapıyor. Aynı hızda 8 makine 8 ürünü kaç dakikada yapar?|4|2|8|16
+Mavi, kırmızı ve sarı bilyelerden görmeden kaç tane çekersen aynı renk iki bilyeyi garanti edersin?|4|2|3|6
+Bir sınıfta 15 kişi futbol, 12 kişi basketbol oynuyor. 5 kişi ikisini de oynuyorsa en az birini oynayan kaç kişi var?|22|27|32|17
+Saat 23.45’te başlayan 95 dakikalık film kaçta biter?|01.20|01.10|00.50|01.30
+Kenar uzunluğu iki katına çıkan karenin alanı kaç katına çıkar?|4|2|6|8
+Bir kitabın önce yarısını, sonra kalanın yarısını okudun. 30 sayfa kaldıysa kitap kaç sayfadır?|120|60|90|150
+Pazartesi başlayan 31 günlük bir ayın son günü hangisidir?|Çarşamba|Salı|Perşembe|Pazar`)
+add('Mantık',2,`Bir raketle bir top toplam 110 TL. Raket toptan 100 TL pahalı. Top kaç TL?|5|10|15|20
+Bir ürünün fiyatı önce %20 artıp sonra %20 azalırsa başlangıca göre ne olur?|%4 düşer|Aynı kalır|%4 artar|%8 düşer
+İki basamaklı bir sayının rakamları toplamı 9. Onlar basamağı birler basamağının iki katı. Sayı kaçtır?|63|36|72|54
+Bir küpün tüm dış yüzleri boyanıp 27 eş küçük küpe ayrılıyor. Kaç küçük küpün tam iki yüzü boyalıdır?|12|8|6|18
+Bir torbada 4 kırmızı, 5 mavi, 6 yeşil top var. Her renkten birer tane çekmeyi garanti etmek için en az kaç top almalısın?|12|10|11|13
+1’den 100’e kadar sayıları yazarken 9 rakamını toplam kaç kez yazarsın?|20|19|18|21
+Bir tren 120 metre uzunluğunda ve saniyede 20 metre gidiyor. 180 metrelik köprüyü tamamen kaç saniyede geçer?|15|9|6|12
+Bir işi Ali 6, Ece 3 saatte yapıyor. Sabit hızlarla birlikte kaç saatte bitirirler?|2|1|3|4,5
+İki zar atıldığında toplamın 7 olduğu kaç sıralı sonuç vardır?|6|5|7|12
+8 takımlı tek devreli ligde her takım diğerleriyle bir kez oynarsa kaç maç yapılır?|28|32|56|24
+Bir analog saatte saat 03.30 iken akrep ile yelkovan arasındaki küçük açı kaç derecedir?|75|90|105|60
+Bir dikdörtgenin çevresi 30 cm, uzun kenarı kısa kenarın iki katı. Alanı kaç cm²?|50|45|60|75
+Üç ardışık çift sayının toplamı 78. En büyükleri kaçtır?|28|26|30|24
+Bir araç aynı yolu giderken saatte 60, dönerken 40 km hızla gidiyor. Durmadan yaptığı yolculuğun ortalama hızı kaç km/saattir?|48|50|45|52
+Beş kişi bir sıraya kaç farklı şekilde dizilebilir?|120|25|60|100`)
+
+const categories=[...new Set(bank.map(b=>b.c))]
+const sizes=[10,20,30,40,50]
+
+const prizes=[0,500,1000,2000,5000,10000,20000,40000,75000,125000,250000,500000,1000000],fmt=x=>x.toLocaleString('tr-TR'),letters='ABCD',esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let sound=true,ctx,stats={games:0,best:0,right:0,total:0},mode,players,deck,turn,rounds,secs,deadline,selected,locked,removed,double,seed,rng,historyList,finished=true
+try{stats=JSON.parse(localStorage.arena3)||stats;sound=localStorage.arenaSound!='0'}catch{}
+function beep(freq=460){try{if(!sound)return;ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.value=.065;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.22);o.start();o.stop(ctx.currentTime+.23)}catch{}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep() },true)
+$('.stars').innerHTML=Array.from({length:105},(_,i)=>'<i style="top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;font-size:'+(i%6?5:14)+'px">✦</i>').join('')
+const root=document.documentElement
+function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement||root.classList.contains('focusMode'))}
+function refreshFull(){
+ const el=$('#full')
+ if(!el)return
+ const active=isFull()
+ el.title=active?'Tam ekrandan çık':'Tam ekran'
+ el.setAttribute('aria-label',el.title)
+ el.setAttribute('aria-pressed',String(active))
+ el.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(active?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6')+'"/></svg>'
+}
+async function toggleFull(){
+ if(root.classList.contains('focusMode')){
+  root.classList.remove('focusMode');refreshFull();return
+ }
+ if(document.fullscreenElement||document.webkitFullscreenElement){
+  await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+ }else{
+  try{
+   const enter=root.requestFullscreen||root.webkitRequestFullscreen
+   if(!enter)throw Error()
+   await enter.call(root)
+  }catch{
+   root.classList.add('focusMode')
+   const note=document.createElement('div')
+   note.className='fullNote';note.role='status'
+   note.textContent='Tarayıcı tam ekrana izin vermedi. Geniş görünüm açıldı.'
+   document.body.append(note);setTimeout(()=>note.remove(),3500)
+  }
+ }
+ refreshFull()
+}
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,refreshFull)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('focusMode')&&!D.open)toggleFull()})
+function head(homepage=false){$('#brand').innerHTML=homepage?'<em>'+icon('bolt')+'</em> BİLGİ ARENASI':'<button aria-label="Geri" onclick="leave()">'+icon('back')+'</button>';$('#tools').innerHTML=`<button id=full onclick="toggleFull()" aria-label="Tam ekran"></button><button aria-label="Ses" onclick="sound=!sound;try{localStorage.arenaSound=+sound}catch{};this.innerHTML=icon(sound?'sound':'mute');beep()">${icon(sound?'sound':'mute')}</button><button aria-label="Nasıl oynanır" onclick="help()">${icon('help')}</button>`;refreshFull()}
+function btn(t,a,style=''){return `<button class="btn ${style}" onclick="${a}">${t}</button>`}
+function modal(t){D.innerHTML=t+btn('Kapat','D.close()');D.showModal()}
+function help(){modal(`<h2>Nasıl oynanır?</h2><div class=left><p><em>Tek oyuncu</em> • 12 soruyu bil, 1 milyon puana ulaş. Yanlışta veya süre dolduğunda son geçtiğin barajı alırsın. 4. ve 8. sorular barajdır. Çekilirsen mevcut puanın sende kalır.</p><p><em>Arkadaşlarla</em> • Tek cihazda sırayla oyna veya 6 haneli oda koduyla veya davet bağlantısıyla canlı yarış. Canlı oyunda süre ve joker yok. Doğru cevaplar hızlarına göre en fazla 30 ek puan kazanır. Eşit sürelere aynı bonus verilir. Herkes cevapladığında doğru şık açıklanır. Kolay sorular 100, orta 200, zor 300 puan. Yanlış cevap 0 puan. Eşit puanda daha çok doğru yapan öne geçer.</p><p><em>Tek cihazda jokerler</em> • Her oyuncunun birer hakkı var. 50:50 iki yanlışı eler. +20 sn süre ekler. Çift cevap ilk yanlışta ikinci bir seçim sunar, bu sırada süre devam eder.</p><p>Canlı oyunda şıkka dokununca cevap kilitlenir. Diğer modlarda şıkkı seçip onayla. Yardım ekranında süre işlemeye devam eder. Ödüller oyun puanıdır.</p></div>`)}
+function leave(){if(live)return modal('<h2>Odadan ayrıl?</h2><p>Tamamlanmamış yarışmadaki puanın silinecek. Oda sahibiysen yönetim sıradaki oyuncuya geçecek.</p>'+btn("Ayrıl","sync(\'leave\')","gold"));if(finished)return home();modal('<h2>Yarışmadan çıkılsın mı?</h2><p>Bu oyunun ilerlemesi silinecek.</p>'+btn('Oyundan çık','home()','gold'))}
+function home(){room="";D.close();finished=true;deadline=0;head(true);M.innerHTML=`<section class=home>${art}<h1>BİLGİ <span>ARENASI</span></h1><small>${bank.length} soru　•　${categories.length} kategori　•　1 milyon puan</small>${btn(icon('play')+' Tek Oyuncu',"setup('solo')",'gold')}${btn(icon('group')+' Arkadaşlarla Oyna',"setup('friends')")}<div class="row homeLinks"><a class=online href="https://bilgi-arenasi-7249.drymonad16.chatgpt.site/" target="_blank" rel="noopener noreferrer">Canlı odalar ve üyelik ↗</a></div><button class=plain onclick="records()">${icon('chart')} İstatistiklerim</button></section>`}
+function records(){modal('<h2>İstatistiklerim</h2>'+[['Biten oyun',stats.games],['Tek oyuncu rekoru',fmt(stats.best)],['Doğru cevap',stats.right+' / '+stats.total],['Başarı oranı','%'+Math.round(100*stats.right/(stats.total||1))]].map(([x,y])=>'<div class="rank row">'+x+'<em>'+y+'</em></div>').join('')+'<p>Bu tarayıcıdaki tamamlanmış oyunlar ve tüm yerel oyuncular dahildir.</p>')}
+function panel(x){M.innerHTML='<section class=panel>'+x+'</section>';window.scrollTo(0,0)}
+function setup(m){head();mode=m;let timer='<label>Soru başına süre<select id=sec><option value=30>30 saniye</option><option value=60>60 saniye</option><option value=0>Süresiz</option></select></label>'
+if(m=='friends')return panel(`<h2>Arkadaşlarla oyna</h2>${btn('Aynı cihaz • 2–6 kişi',"setup('local')",'gold')}${btn('Kodla meydan oku',"setup('code')")}<a class="online" href="https://bilgi-arenasi-7249.drymonad16.chatgpt.site/" target="_blank" rel="noopener noreferrer">Canlı yarışma • 2–12 kişi ↗</a><p>Canlı odalar, üyelik ve genel sıralama yeni sekmede açılır.</p>`)
+setupTopics=[]
+let choose='<button class=topicEdit onclick="editTopics(false)">Kategoriler <span id=topicLabel>Karışık · 15 kategori</span></button>'
+if(m=='solo')return panel('<h2>Tek oyuncu</h2><p>12 soru • 3 joker • 2 baraj</p><h3><em>Hedef 1.000.000 puan</em></h3>'+choose+timer+btn('Yarışmaya başla','start()','gold')+'<button class=plain onclick="ladder(0)">Ödül tablosu</button>')
+if(m=='code')return panel(`<h2>Kodla meydan oku</h2><p>Oyunu açan herkes aynı kodla aynı soruları görür. Kodu arkadaşına gönder, sonra ayrı ayrı oyna. Canlı bağlantı gerekmez.</p><label>6 haneli oyun kodu<input class=code id=code maxlength=6 inputmode=numeric value="${Math.floor(100000+Math.random()*900000)}"></label><p>12 soru • 30 saniye • 3 joker</p><div id=msg></div>${btn('Kodu paylaş',"shareCode()")}${btn('Bu kodla başla','start()','gold')}`)
+panel(`<h2>Aynı cihazda yarış</h2><div class=stack><div class=grid><label>Oyuncu sayısı<select id=count onchange="names()">${[2,3,4,5,6].map(x=>'<option>'+x+'</option>').join('')}</select></label><label>Kişi başı soru<select id=rounds><option>6</option><option>3</option><option>9</option></select></label></div><div id=names class="grid"></div>${choose}${timer}</div>${btn('Oyunu başlat','start()','gold')}`);names()}
+function names(){let el=$('#names');while(el.children.length>+$('#count').value)el.lastChild.remove();while(el.children.length<+$('#count').value)el.insertAdjacentHTML('beforeend','<input maxlength=14 placeholder="Oyuncu '+(el.children.length+1)+'">')}
+async function share(t){try{if(navigator.share)return await navigator.share({text:t});await navigator.clipboard.writeText(t);modal('<h3>Kopyalandı</h3><p>'+t+'</p>')}catch(e){if(e.name!='AbortError')modal('<p>'+t+'</p>')}}
+function valid(){if(/^\d{6}$/.test($('#code').value))return true;$('#msg').textContent='6 rakam gir.'}
+function shareCode(){if(valid())share('Bilgi Arenası • Arkadaşlarla Oyna → Kodla meydan oku → '+$('#code').value+' • 12 soruda kaç puan yapacaksın?')}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(replay=false){
+if(!replay){
+if(mode=='code'&&!valid())return
+seed=mode=='code'?$('#code').value:''
+rounds=mode=='local'?+$('#rounds').value:12;secs=mode=='code'?30:+$('#sec').value
+players=mode=='local'?[...document.querySelectorAll('#names input')].map((x,i)=>({name:(i+1)+'. '+esc(x.value.trim()||'Oyuncu')})):[{name:'Sen'}]}
+players.forEach(p=>Object.assign(p,{score:0,right:0,j:[true,true,true]}))
+let state=+seed+1;rng=seed?()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296):Math.random
+deck=[];for(let d=0;d<3;d++){let pools=[...(setupTopics.length?setupTopics:categories)].map(c=>shuffle(bank.filter(b=>b.d==d&&b.c==c)));let list=[];while(list.length<rounds*players.length/3&&pools.some(pool=>pool.length))for(let pool of shuffle(pools))if(pool.length)list.push(pool.pop());for(let b of list.slice(0,rounds*players.length/3))deck.push({...b,opts:shuffle(b.a)})}
+if(deck.length<rounds*players.length){let rest=shuffle(bank.filter(b=>setupTopics.includes(b.c)&&!deck.some(x=>x.q===b.q)));while(deck.length<rounds*players.length){let b=rest.pop();deck.push({...b,opts:shuffle(b.a)})}deck.sort((a,b)=>a.d-b.d)}
+turn=0;historyList=[];finished=false;next()}
+const player=()=>players[turn%players.length],cur=()=>deck[turn],round=()=>Math.floor(turn/players.length)+1
+function next(){deadline=0;if(turn==deck.length)return end('Yarışma tamamlandı!');if(mode=='local')panel('<small>Tur '+round()+' / '+rounds+'</small><h2>Sıra sende, '+player().name+'</h2><p>Telefonu sıradaki oyuncuya ver.</p>'+ranking()+btn('Hazırım','question()','gold'));else question()}
+function ladder(n){modal('<h2>Ödül tablosu</h2>'+prizes.map((v,i)=>i?'<div class="rank row" style="color:'+(n==i?'#79ffca':i%4==0?'gold':'white')+'"><b>'+i+'. '+(n==i?'◀ ':'')+(i==4||i==8?'Baraj':'')+'</b>'+fmt(v)+'</div>':'').reverse().join(''))}
+function question(){selected=-1;locked=double=false;removed=[];deadline=secs?Date.now()+secs*1000:0;draw()}
+function draw(note=''){let b=cur(),p=player(),solo=mode=='solo'
+panel(`<div class=row><small>${mode=='local'?p.name:'Soru'} · ${round()}/${rounds}</small><em>${fmt(p.score)} puan</em><b class=tag id=time>∞</b></div><div class=bar><div id=fill style="width:${round()/rounds*100}%"></div></div><div class=row><span class=tag>${b.c} · ${['Kolay','Orta','Zor'][b.d]}</span>${solo?'<button class=tag onclick="ladder(round())">♛ '+fmt(prizes[round()])+' ▾</button>':'<em>+'+(b.d+1)*100+'</em>'}</div><h2 class=q>${b.q}</h2><div class="grid answers">${b.opts.map((a,i)=>`<button class=opt onclick="pick(${i})" ${removed.includes(i)?'disabled':''}><b>${letters[i]}</b>${removed.includes(i)?'—':a}</button>`).join('')}</div><div id=actions><div class=lifes>${['50:50','+20 sn','Çift cevap'].map((l,i)=>'<button onclick="joker('+i+')" '+(!p.j[i]||i==1&&!secs?'disabled':'')+'>'+l+'</button>').join('')}</div><div id=msg>${note||(double?'Çift cevap aktif':'')}</div><button class="btn gold" id=confirm disabled onclick="answer()">Cevabı onayla</button>${solo&&!removed.attempt?'<button class=plain onclick="quit()">Çekil • '+fmt(p.score)+' puan</button>':''}</div>`);tick()}
+function pick(i){if(locked||removed.includes(i))return;selected=i;document.querySelectorAll('.opt').forEach((x,k)=>x.classList.toggle('sel',i==k));$('#confirm').disabled=false;$('#confirm').textContent=letters[i]+' • Son kararım'}
+function joker(i){let p=player(),b=cur();if(locked||!p.j[i])return;p.j[i]=false
+if(i==0){let wrong=[0,1,2,3].filter(j=>!removed.includes(j)&&b.opts[j]!=b.a[0]);removed.push(...shuffle(wrong).slice(0,2));selected=-1}
+if(i==1)deadline+=20000;if(i==2)double=true;let s=selected;draw();if(s>=0)pick(s)}
+function quit(){modal('<h2>Çekilmek istiyor musun?</h2>'+btn(fmt(player().score)+' puanla ayrıl',"end('Yarışmadan çekildin')",'gold'))}
+function tick(){if(!deadline||finished||locked)return;let left=Math.ceil((deadline-Date.now())/1000);if(left<=0)return answer(true);$('#time').textContent=left+' sn';$('#time').style.color=left<=5?'#ff889b':'white';$('#fill').style.width=Math.min(100,left/secs*100)+'%'}
+setInterval(tick,180)
+function answer(out=false){if(locked)return;out=out||!!deadline&&Date.now()>=deadline;if(out)selected=-1;let b=cur(),p=player(),ok=b.opts[selected]==b.a[0]
+if(!ok&&double&&!out){double=false;removed.push(selected);removed.attempt=true;selected=-1;beep(190);return draw('İlk cevap yanlış. Bir kez daha dene.')}
+locked=true;deadline=0;D.close();beep(ok?880:150);let fail=mode=='solo'&&!ok
+if(ok){p.right++;p.score=mode=='solo'?prizes[round()]:p.score+100*(b.d+1)}
+if(fail)p.score=prizes[Math.floor(turn/4)*4]
+historyList.push({b,name:p.name,given:b.opts[selected]||'Süre doldu',ok})
+document.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;x.classList.remove('sel');if(b.opts[i]==b.a[0])x.classList.add('ok');else if(i==selected)x.classList.add('bad')})
+$('#actions').innerHTML='<h3>'+(ok?(mode=='solo'&&[4,8].includes(round())?'Barajı geçtin!':'Doğru cevap!'):out?'Süre doldu':'Yanlış cevap')+'</h3><small>Doğru cevap • '+b.a[0]+'<br>Toplam '+fmt(p.score)+' puan</small>'+btn(fail||turn+1==deck.length?'Sonuçları gör':mode=='local'?'Sıradaki oyuncu':'Sonraki soru',fail?"end('Yarışma sona erdi')":'turn++;next()','gold')}
+function sorted(){return [...players].sort((a,b)=>b.score-a.score||b.right-a.right)}
+function ranking(){return sorted().map(p=>'<div class="row rank"><b>'+p.name+'</b><small>'+p.right+' doğru</small><em>'+fmt(p.score)+' p</em></div>').join('')}
+function end(title){if(finished)return;finished=true;deadline=0;D.close();let w=sorted()[0],winners=players.filter(p=>p.score==w.score&&p.right==w.right);stats.games++;stats.total+=historyList.length;stats.right+=historyList.filter(x=>x.ok).length;if(mode=='solo')stats.best=Math.max(w.score,stats.best);try{localStorage.arena3=JSON.stringify(stats)}catch{}
+panel('<div style="height:130px">'+art.replace('class=cup','style="height:130px;width:100%"')+'</div><h2>'+(mode=='local'?winners.length>1?'Berabere!':'Kazanan • '+w.name:w.score==1000000?'Milyoner oldun!':title)+'</h2>'+ranking()+(seed?'<p>Oyun kodu • '+seed+'</p>'+btn('Sonucu paylaş','resultShare()'):'')+btn('Tekrar oyna',seed?"setup('code')":'start(true)','gold')+'<button class=plain onclick="review()">Cevapları incele</button><button class=plain onclick="home()">Ana menü</button>')}
+function resultShare(){share('Bilgi Arenası #'+seed+' • '+player().right+'/12 doğru • '+player().score+' puan. Beni geçebilir misin?')}
+function review(){modal('<h2>Cevaplar</h2>'+historyList.map(({b,name,given,ok})=>'<div class="left rank"><small>'+name+' • '+b.c+'</small><h3>'+b.q+'</h3>'+(ok?'':'<p>✗ '+given+'</p>')+'<em>✓ '+b.a[0]+'</em></div>').join(''));D.scrollTop=0}
+let live=null,room="",token="";
+let setupTopics=[],draftTopics=[],editingLobby=false
+function editTopics(inLobby){
+ editingLobby=inLobby
+ const current=inLobby?live.topics:setupTopics
+ draftTopics=current.length===categories.length?[]:[...current]
+ modal(`<h2>Kategoriler</h2><p>Bir veya daha fazla kategori seç. Sorular seçtiklerin arasında dengeli dağılır.</p><div id=topicGrid></div><div class="topicFooter"><p id=topicCount></p>${btn(inLobby?'Lobiye uygula':'Seçimi uygula','applyTopics()','gold')}</div>`)
+ paintTopics()
+}
+function paintTopics(){
+ const all=!draftTopics.length
+ $('#topicGrid').innerHTML=['Karışık · Tümü',...categories].map((name,i)=>{
+  const on=i?draftTopics.includes(name):all
+  return `<button class=topicOption aria-pressed="${on}" onclick="toggleTopic(${i})">${on?'✓ ':''}${name}</button>`
+ }).join('')
+ $('#topicCount').textContent=(all?categories.length:draftTopics.length)+' kategori seçili'
+}
+function toggleTopic(i){
+ const c=categories[i-1]
+ if(!i)draftTopics=[]
+ else if(draftTopics.includes(c))draftTopics=draftTopics.filter(x=>x!==c)
+ else draftTopics.push(c)
+ if(draftTopics.length===categories.length)draftTopics=[]
+ paintTopics()
+}
+function applyTopics(){
+ D.close()
+ const next=draftTopics.length?[...draftTopics]:[...categories]
+ if(editingLobby){
+  if(live?.phase==='lobby'&&live.host)sync('topics',null,next)
+ }else{
+  setupTopics=next
+  $('#topicLabel').textContent=next.length===categories.length?'Karışık · '+categories.length+' kategori':next.join(' · ')
+ }
+}
+
+home()
+
+</script></html>
